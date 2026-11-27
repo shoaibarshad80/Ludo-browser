@@ -210,28 +210,49 @@ export const sfx = {
     tone({ freq: 175, dur: 0.07, type: 'triangle', vol: 0.1, delay: 0.3 })
     noise({ dur: 0.06, vol: 0.05, delay: 0.3, freq: 420, filter: 'lowpass' })
   },
-  /** soft step pluck — pitch cycles so long walks sound musical */
+  /** soft step pluck — pentatonic cycle so long walks sound musical */
   step() {
-    const scale = [523.25, 587.33, 659.25]
+    const scale = [523.25, 587.33, 659.25, 783.99, 880]
     stepIdx = (stepIdx + 1) % scale.length
-    tone({ freq: scale[stepIdx], dur: 0.05, type: 'triangle', vol: 0.032, filter: 2600 })
+    tone({ freq: scale[stepIdx], dur: 0.06, type: 'triangle', vol: 0.036, filter: 2800 })
   },
-  /** capture: crack + saw drop + low thump */
+  /** capture "KILL!": crack + glassy shatter + saw drop + sub boom + triumphant sting */
   capture() {
-    noise({ dur: 0.1, vol: 0.1, freq: 1100, q: 1.2 })
-    tone({ freq: 720, dur: 0.16, type: 'sawtooth', vol: 0.09, slideTo: 140, filter: 1800 })
-    tone({ freq: 95, dur: 0.13, type: 'sine', vol: 0.12, delay: 0.015 })
+    // sharp double crack (impact instant)
+    noise({ dur: 0.08, vol: 0.13, freq: 1400, q: 1.1 })
+    noise({ dur: 0.05, vol: 0.09, delay: 0.006, freq: 3200, q: 2.2 })
+    // glassy shatter — bright bandpass cluster scattering upward
+    for (let i = 0; i < 5; i++) {
+      noise({ dur: 0.05, vol: 0.045, delay: 0.02 + i * 0.028, freq: 4200 + i * 480 + Math.random() * 900, q: 5 })
+    }
+    // aggressive saw drop — the kill growl
+    tone({ freq: 880, dur: 0.22, type: 'sawtooth', vol: 0.1, slideTo: 110, filter: 2400 })
+    // deep sub boom (pitch-diving sine for real weight)
+    tone({ freq: 120, dur: 0.3, type: 'sine', vol: 0.16, delay: 0.012, slideTo: 38 })
+    // triumphant sting — quick fifth pop that answers the hit
+    tone({ freq: 523.25, dur: 0.1, type: 'triangle', vol: 0.075, delay: 0.17 })
+    tone({ freq: 783.99, dur: 0.18, type: 'triangle', vol: 0.08, delay: 0.23 })
+    tone({ freq: 1046.5, dur: 0.22, type: 'sine', vol: 0.055, delay: 0.23 })
   },
   /** airy slide for the captured pawn flying back to its yard */
   whoosh() {
     tone({ freq: 520, dur: 0.28, type: 'sine', vol: 0.05, delay: 0.04, slideTo: 130 })
     noise({ dur: 0.2, vol: 0.04, delay: 0.04, freq: 2400, filter: 'highpass' })
   },
-  /** bright three-note sparkle for a six */
+  /** six! — rising gliss into a bright fanfare arpeggio with shimmer */
   six() {
-    tone({ freq: 659.25, dur: 0.09, type: 'sine', vol: 0.09 })
-    tone({ freq: 987.77, dur: 0.1, type: 'sine', vol: 0.09, delay: 0.08 })
-    tone({ freq: 1318.5, dur: 0.14, type: 'triangle', vol: 0.08, delay: 0.16 })
+    // pre-fanfare gliss — the dice settling on a six
+    tone({ freq: 523.25, dur: 0.07, type: 'sine', vol: 0.07 })
+    tone({ freq: 659.25, dur: 0.07, type: 'sine', vol: 0.07, delay: 0.06 })
+    // warm bass anchor under the fanfare for punch
+    tone({ freq: 261.63, dur: 0.22, type: 'sine', vol: 0.075, delay: 0.13 })
+    // rising fanfare arpeggio C6-G6-E6...
+    tone({ freq: 783.99, dur: 0.1, type: 'triangle', vol: 0.095, delay: 0.13 })
+    tone({ freq: 1046.5, dur: 0.1, type: 'triangle', vol: 0.09, delay: 0.21 })
+    tone({ freq: 1318.5, dur: 0.16, type: 'triangle', vol: 0.085, delay: 0.29 })
+    // octave sparkle on top + airy shimmer
+    tone({ freq: 2093, dur: 0.3, type: 'sine', vol: 0.045, delay: 0.29 })
+    noise({ dur: 0.35, vol: 0.03, delay: 0.29, freq: 7000, filter: 'highpass' })
   },
   /** pawn reaches the center: warm chime with a fifth harmony */
   finish() {

@@ -12,7 +12,7 @@
 // ============================================================
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, AnimatePresence, useAnimationControls } from 'framer-motion'
+import { motion, AnimatePresence, useAnimationControls, type Variants } from 'framer-motion'
 import type { Color, GameState } from '@/lib/ludo/types'
 import {
   BOARD_SIZE,
@@ -52,10 +52,30 @@ interface BoardProps {
 const pct = (v: number) => `${(v / BOARD_SIZE) * 100}%`
 
 /** how long a moved token keeps its "lift" movement emphasis (ms) */
-const HOP_MS = 520
+const HOP_MS = 560
 
-/** spring for the token glide — 95ms step targets blend into one fluid motion */
-const GLIDE = { type: 'spring' as const, stiffness: 620, damping: 38, mass: 0.62 }
+/** spring for the token glide — stiff enough that each ~160ms step target
+ *  is REACHED and settled before the next hop, so the walk reads as crisp
+ *  step-by-step hops instead of one blurred slide */
+const GLIDE = { type: 'spring' as const, stiffness: 780, damping: 30, mass: 0.5 }
+
+/**
+ * Hop variants — one entry per step index (hop-0, hop-1, …). The store
+ * commits one cell per step; bumping the variant name on every committed
+ * cell RESTARTS the jump arc, so the pawn visibly hops on every single
+ * square: quick rise, twist, touchdown wobble, brief rest, next hop.
+ */
+const HOP_VARIANTS: Variants = { idle: { y: 0, rotate: 0 } }
+for (let i = 0; i < 96; i++) {
+  HOP_VARIANTS[`hop-${i}`] = {
+    y: [0, -13, 0],
+    rotate: [0, -6, 4, 0],
+    transition: {
+      y: { duration: 0.2, times: [0, 0.42, 1], ease: 'easeInOut' },
+      rotate: { duration: 0.24, times: [0, 0.3, 0.7, 1], ease: 'easeInOut' },
+    },
+  }
+}
 
 /** where quick-chat speech pills hover, per corner (toward the board center) */
 const TEXT_PILL_POS: Record<Color, { c: number; r: number }> = {
@@ -181,9 +201,11 @@ export default function Board({
   }, [game])
 
   // movement emphasis: remembers each token's last cell so a token whose
-  // cell changed gets a temporary lift (scale + glow) while it glides
+  // cell changed gets a temporary lift (scale + glow) while it glides;
+  // hopSeq increments per committed cell so the hop arc RESTARTS each step
   const prevPosRef = useRef<Map<string, string>>(new Map())
   const hopUntilRef = useRef<Map<string, number>>(new Map())
+  const hopSeqRef = useRef<Map<string, number>>(new Map())
 
   // LOCKED PAIRS (classic block): track cells holding 2+ tokens of one
   // color. Opponents cannot land on or pass them — show the gold padlock.
@@ -708,12 +730,13 @@ export default function Board({
               })
           )}
 
-          {/* tokens on track + home lane — GPU-composited glide.
+          {/* tokens on track + home lane — GPU-composited step hops.
               Position animates via transform (x/y in % of the token box)
-              with a spring, so the 95ms step targets from the store blend
-              into ONE fluid motion instead of left/top layout transitions.
+              with a stiff spring: the store commits one cell every ~160ms
+              and each target is reached + settled before the next, so the
+              pawn visibly hops square by square.
               A token whose cell just changed also gets a temporary
-              "lift" (scale + colored glow). */}
+              "lift" (scale + colored glow) and replays its jump arc. */}
           {game.players.map((p) =>
             p.tokens
               .filter((t) => t.location === 'track' || t.location === 'home')
@@ -725,13 +748,20 @@ export default function Board({
                 // crowded cell → every pawn shrinks so the fan stays readable
                 const w = stackPawnSize(stack.length)
                 const isGlowing = glow(p.color, t.id)
-                // lift the token whose position just changed (movement emphasis)
+                // lift the token whose position just changed (movement emphasis);
+                // bump the hop sequence so the jump arc replays on EVERY cell
                 const tKey = `${p.color}-${t.id}`
                 const posKey = `${pos.x.toFixed(2)}|${pos.y.toFixed(2)}`
                 const prevKey = prevPosRef.current.get(tKey)
-                if (prevKey && prevKey !== posKey) hopUntilRef.current.set(tKey, Date.now() + HOP_MS)
+                if (prevKey && prevKey !== posKey) {
+                  hopUntilRef.current.set(tKey, Date.now() + HOP_MS)
+                  // wrap the counter: only the NAME change matters (restart),
+                  // and the pool is finite (HOP_VARIANTS)
+                  hopSeqRef.current.set(tKey, ((hopSeqRef.current.get(tKey) ?? 0) + 1) % 96)
+                }
                 prevPosRef.current.set(tKey, posKey)
                 const hopping = (hopUntilRef.current.get(tKey) ?? 0) > Date.now()
+                const hopSeq = hopSeqRef.current.get(tKey) ?? 0
                 // transform target in % of the token's own size so its
                 // CENTER lands on pos (x% of board = x*BOARD_SIZE/w % of box)
                 const xPct = (pos.x * BOARD_SIZE) / w - 50
@@ -765,21 +795,14 @@ export default function Board({
                       className="pointer-events-none absolute inset-[-16%] rounded-full transition-opacity duration-150"
                       style={{ boxShadow: `0 8px 18px ${COLOR_HEX[p.color].glow}`, opacity: hopping ? 1 : 0 }}
                     />
-                    {/* hop arc: the pawn itself does the jump */}
+                    {/* hop arc: the pawn itself jumps ONCE PER STEP — the
+                        variant name changes with each committed cell, which
+                        restarts the keyframes (rise → twist → touchdown) */}
                     <motion.div
                       className="relative h-full w-full"
                       initial={false}
-                      animate={hopping ? 'hop' : 'idle'}
-                      variants={{
-                        idle: { y: 0, rotate: 0 },
-                        // deeper arc + a cheeky mid-air twist so each hop
-                        // reads like a real pawn bounce on the felt
-                        hop: {
-                          y: [0, -14, 0],
-                          rotate: [0, -7, 5, 0],
-                          transition: { duration: 0.52, times: [0, 0.4, 0.72, 1], ease: 'easeInOut' },
-                        },
-                      }}
+                      variants={HOP_VARIANTS}
+                      animate={hopping ? `hop-${hopSeq}` : 'idle'}
                     >
                       <Pawn3D
                         color={p.color}

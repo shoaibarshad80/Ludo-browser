@@ -518,7 +518,7 @@ export const useLudo = create<LudoStore>((set, get) => {
     const steps = movePath(g0, move)
     for (const step of steps) {
       if (gen !== loopGen) return
-      await sleep(step.location === 'finished' ? 200 : 95)
+      await sleep(step.location === 'finished' ? 240 : 160)
       if (gen !== loopGen) return
       set({ game: patchToken(g0, move, step) })
       sfx.step()
@@ -720,7 +720,7 @@ export const useLudo = create<LudoStore>((set, get) => {
           const steps = movePathForOnline(g0, move)
           for (const step of steps) {
             if (gen !== loopGen) return
-            await sleep(step.location === 'finished' ? 260 : 130)
+            await sleep(step.location === 'finished' ? 240 : 160)
             if (gen !== loopGen) return
             set({ game: patchTokenOnline(g0, move, step) })
             sfx.step()

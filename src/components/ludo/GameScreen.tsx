@@ -240,7 +240,6 @@ export default function GameScreen() {
   const chatOpen = useLudo((s) => s.chatOpen)
   const setChatOpen = useLudo((s) => s.setChatOpen)
   const emotes = useLudo((s) => s.emotes)
-  const floatMsgs = useLudo((s) => s.floatMsgs)
   const winData = useLudo((s) => s.winData)
   const soundOn = useLudo((s) => s.soundOn)
   const toggleSound = useLudo((s) => s.toggleSound)
@@ -436,36 +435,7 @@ export default function GameScreen() {
           </div>
         </div>
 
-        {/* floating capture / six toasts */}
-        <div className="pointer-events-none absolute left-1/2 top-12 z-40 flex -translate-x-1/2 flex-col items-center gap-1">
-          <AnimatePresence>
-            {floatMsgs.map((m) => (
-              <motion.div
-                key={m.id}
-                initial={{ opacity: 0, y: -8, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9, y: -10 }}
-                className="ls-font rounded-full px-4 py-1.5 text-xs text-white shadow-lg"
-                style={{
-                  background:
-                    m.kind === 'capture'
-                      ? 'linear-gradient(180deg,#f4695f,#b02820)'
-                      : m.kind === 'six'
-                        ? 'linear-gradient(180deg,#ffe08a,#e09b1a)'
-                        : m.kind === 'forfeit'
-                          ? 'linear-gradient(180deg,#7f1d1d,#450a0a)'
-                          : m.kind === 'lock'
-                            ? 'linear-gradient(180deg,#f6dd93,#b9851f)'
-                            : 'linear-gradient(180deg,#4a1258,#2b0a3a)',
-                  border: '2px solid rgba(233,213,255,0.7)',
-                  textShadow: '0 1px 0 rgba(10,2,20,0.6)',
-                }}
-              >
-                {m.text}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+        {/* (floating toasts removed — the board, dice and sounds carry the action) */}
 
         {/* ── table: plates row · board · plates row ── */}
         <div className="flex w-full min-h-0 flex-1 flex-col items-center justify-center">
