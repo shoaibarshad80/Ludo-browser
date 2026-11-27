@@ -305,6 +305,8 @@ export default function MenuScreen() {
   const toggleSound = useLudo((s) => s.toggleSound)
   const sfxOn = useLudo((s) => s.sfxOn)
   const setSfxOn = useLudo((s) => s.setSfxOn)
+  const musicOn = useLudo((s) => s.musicOn)
+  const setMusicOn = useLudo((s) => s.setMusicOn)
   const fileRef = useRef<HTMLInputElement>(null)
 
   const [tab, setTab] = useState<LobbyTab>('home')
@@ -510,6 +512,15 @@ export default function MenuScreen() {
                     >
                       {tr('soundEffects')}
                       <span className={`ls-switch ${sfxOn ? 'ls-switch-on' : ''}`}>
+                        <span className="ls-switch-dot" />
+                      </span>
+                    </button>
+                    <button
+                      onClick={() => { setMusicOn(!musicOn); sfx.click() }}
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm text-fuchsia-50 transition hover:bg-white/10"
+                    >
+                      {tr('music')}
+                      <span className={`ls-switch ${musicOn ? 'ls-switch-on' : ''}`}>
                         <span className="ls-switch-dot" />
                       </span>
                     </button>

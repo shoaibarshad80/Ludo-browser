@@ -30,6 +30,18 @@ function rig(seq: number[]) {
   }
 }
 
+// Raw-rand rig: hands the sequence values straight to rollDice — used
+// to reach the softened six bucket (rand ≥ 1 - 0.05 = 0.95), which no
+// rig value 1..6 can produce.
+function rigRaw(seq: number[]) {
+  let i = 0
+  return () => {
+    const v = seq[i % seq.length]
+    i++
+    return v
+  }
+}
+
 // ---- Test 1: extra turn on six (same player rolls again) ----
 {
   const g = createGame({
@@ -72,9 +84,13 @@ function rig(seq: number[]) {
   // red walks 6+6+2 = progress 14 -> abs (1+14)%52 = 15 (NOT safe), one step past green's start
   ;({ state: s } = rollDice(s, rig([6])))
   s = applyMove(s, legalMoves(s).find((m) => m.tokenId === 0)!) // progress 6, extra turn
-  ;({ state: s } = rollDice(s, rig([6])))
+  // rolls 3 and 4 sit in the streak-softened bucket (pSix = 0.05), where
+  // the rig mapping shifts, so both go through the raw rig: 0.97 forces
+  // the third six (classic rule stays reachable), 0.3 maps to die 2 —
+  // 1 + floor(0.3/0.95 * 5) = 2 — keeping the walk at 6+6+2 = progress 14
+  ;({ state: s } = rollDice(s, rigRaw([0.97])))
   s = applyMove(s, legalMoves(s).find((m) => m.tokenId === 0)!) // progress 12, extra turn
-  ;({ state: s } = rollDice(s, rig([2])))
+  ;({ state: s } = rollDice(s, rigRaw([0.3])))
   const mv = legalMoves(s).find((m) => m.tokenId === 0)!
   s = applyMove(s, mv) // progress 14 -> abs 15, non-six passes turn
   check('T2 after non-six it is green turn', s.turn === 1)
@@ -142,10 +158,55 @@ function rig(seq: number[]) {
   ;({ state: s, forfeited: ff } = rollDice(s, rig([6])))
   check('T4 second six not forfeit', !ff)
   s = applyMove(s, legalMoves(s)[0])
-  const res = rollDice(s, rig([6]))
+  // third six sits in the softened bucket (rand ≥ 0.95) — force it via
+  // the raw rig and confirm the classic forfeit still triggers
+  const res = rollDice(s, rigRaw([0.97]))
   check('T4 third six forfeits', res.forfeited)
   const passed = passTurn(res.state)
   check('T4 forfeit passes turn', passed.turn === 1)
+}
+
+// ---- Test 4b: dice fairness algo — mercy boost + streak soften ----
+{
+  // soften: after two sixes, a rigged fair-six value (rand 5/6) must NOT
+  // roll a six on the 3rd attempt, and cannot forfeit the turn
+  const g = createGame({
+    mode: 'classic',
+    players: [
+      { color: 'red', name: 'A', avatar: 'x', isBot: false },
+      { color: 'yellow', name: 'B', avatar: 'y', isBot: false },
+    ],
+  })
+  let s = g
+  ;({ state: s } = rollDice(s, rig([6])))
+  s = applyMove(s, legalMoves(s)[0])
+  ;({ state: s } = rollDice(s, rig([6])))
+  s = applyMove(s, legalMoves(s)[0])
+  const softened = rollDice(s, rig([6]))
+  check('T4b soften: 3rd six blocked at rigged 5/6', softened.rolled[0] !== 6)
+  check('T4b soften: no forfeit', !softened.forfeited)
+  // ...but the softened six stays reachable with rand ≥ 0.95
+  const forced = rollDice(s, rigRaw([0.97]))
+  check('T4b soften: forced 3rd six still forfeits', forced.rolled[0] === 6 && forced.forfeited)
+
+  // mercy: an all-yard seat that dried 15 rolls gets a boosted six chance
+  let m = createGame({
+    mode: 'classic',
+    players: [
+      { color: 'red', name: 'A', avatar: 'x', isBot: false },
+      { color: 'yellow', name: 'B', avatar: 'y', isBot: false },
+    ],
+  })
+  for (let i = 0; i < 30; i++) {
+    const r = rollDice(m, rig([1])) // die 1 — never a six
+    m = passTurn(r.state)
+  }
+  check('T4b mercy: red dried exactly 15 rolls', m.since6?.[0] === 15)
+  // rand 0.72: the fair mapping gives 1+floor(0.72*6)=5 (non-six), but the
+  // mercy six bucket starts at 1-0.3=0.7, so this is a six
+  const mercy = rollDice(m, rigRaw([0.72]))
+  check('T4b mercy: boosted six rolls', mercy.rolled[0] === 6)
+  check('T4b mercy: dry counter resets on six', mercy.state.since6?.[mercy.state.turn] === 0)
 }
 
 // ---- Test 5: stress — 300 random games, no crash, valid invariants ----

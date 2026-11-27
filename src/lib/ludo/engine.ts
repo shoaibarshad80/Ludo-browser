@@ -64,6 +64,7 @@ export function createGame(config: GameConfig): GameState {
     tokensPerPlayer: tpp,
     movesThisTurn: 0,
     version: 1,
+    since6: players.map(() => 0),
   }
 }
 
@@ -77,6 +78,7 @@ function cloneState(state: GameState): GameState {
     dice: [...state.dice],
     usedDice: [...state.usedDice],
     lastRoll: [...state.lastRoll],
+    since6: state.since6 ? [...state.since6] : undefined,
   }
 }
 
@@ -243,6 +245,56 @@ export function legalMoves(state: GameState): Move[] {
 
 // ---------- dice ----------
 
+// ---------- dice fairness controller ("the algo") ----------
+/**
+ * Ludo-Star-style dice balancing, layered on top of pure randomness:
+ *
+ *  · MERCY — a player whose EVERY token is still in the yard and who
+ *    has not rolled a six for MERCY_ROLLS consecutive rolls gets a
+ *    boosted six chance. Games no longer stall for minutes because
+ *    one seat cannot leave base; the human never notices the boost
+ *    unless they were stuck (then it just feels like luck turning).
+ *  · STREAK SOFTEN — the third consecutive six (turn forfeit, the
+ *    classic rule) becomes rare instead of a 1-in-6 cliff: still
+ *    possible, but it no longer feels rigged against the leader.
+ *
+ * Everything stays PURE and deterministic given `rand`, so seeded
+ * replays and the engine tests reproduce identically. The counters
+ * live on GameState (since6) and therefore sync to the socket server
+ * unchanged — both sides roll with the same algorithm.
+ */
+const MERCY_ROLLS = 15 // dry rolls while all-in-yard before mercy kicks in
+const MERCY_SIX_P = 0.3 // mercy six probability (vs the fair 1/6 ≈ .167)
+const SOFT_SIX_P = 0.05 // third-six probability when softening the forfeit
+
+function rollOneDie(rand: () => number, pSix: number): number {
+  // Fair probability → the exact legacy formula, bit-identical, so
+  // seeded replays recorded before the algo replay unchanged.
+  if (pSix === 1 / DICE_MAX) return DICE_MIN + Math.floor(rand() * DICE_MAX)
+  // Adjusted probability: the six bucket sits at the TOP of [0,1);
+  // everything below is stretched back over 1..5.
+  const r = rand()
+  if (r >= 1 - pSix) return DICE_MAX
+  return DICE_MIN + Math.floor((r / (1 - pSix)) * (DICE_MAX - 1) + 1e-9)
+}
+
+/** Six probability for this roll, adjusted by the fairness rules. */
+function sixProbFor(s: GameState, idx: number, softenStreak: boolean): number {
+  const allYard = s.players[idx].tokens.every((t) => t.location === 'yard')
+  const dry = s.since6?.[idx] ?? 0
+  if (softenStreak && s.sixStreak >= 2) return SOFT_SIX_P
+  if (allYard && dry >= MERCY_ROLLS) return MERCY_SIX_P
+  return 1 / 6
+}
+
+/** Bump the per-player dry-6 counter after a roll lands. */
+function trackSince6(s: GameState, idx: number, gotSix: boolean) {
+  if (!s.since6 || s.since6.length !== s.players.length) {
+    s.since6 = s.players.map(() => 0)
+  }
+  s.since6[idx] = gotSix ? 0 : (s.since6[idx] ?? 0) + 1
+}
+
 export function rollDice(
   state: GameState,
   rand: () => number = Math.random
@@ -250,8 +302,10 @@ export function rollDice(
   const s = cloneState(state)
 
   if (s.mode === 'master') {
-    const d1 = DICE_MIN + Math.floor(rand() * 6)
-    const d2 = DICE_MIN + Math.floor(rand() * 6)
+    const p = sixProbFor(s, s.turn, false)
+    const d1 = rollOneDie(rand, p)
+    const d2 = rollOneDie(rand, p)
+    trackSince6(s, s.turn, d1 === 6 || d2 === 6)
     s.dice = [d1, d2]
     s.lastRoll = [d1, d2]
     s.usedDice = []
@@ -264,7 +318,11 @@ export function rollDice(
     return { state: s, rolled: [d1, d2], forfeited: false }
   }
 
-  const die = DICE_MIN + Math.floor(rand() * 6)
+  // classic/quick: the 3rd consecutive six forfeits the turn, so the
+  // streak-softening rule applies exactly on that dangerous 3rd roll
+  // (sixProbFor softens when sixStreak >= 2)
+  const die = rollOneDie(rand, sixProbFor(s, s.turn, true))
+  trackSince6(s, s.turn, die === 6)
   s.dice = [die]
   s.lastRoll = [die]
   s.usedDice = []

@@ -15,7 +15,7 @@ import {
 import { botChooseMove } from '@/lib/ludo/ai'
 import { START_IDX, trackIdxFor, tokenScreenPos } from '@/lib/ludo/board'
 import { AVATARS, FREE_REFILL, STARTING_COINS, TURN_SECONDS } from '@/lib/ludo/constants'
-import { sfx, haptic, setMuted as setSfxMuted, setSfxEnabled } from '@/lib/ludo/sounds'
+import { sfx, haptic, setMuted as setSfxMuted, setSfxEnabled, setMusicEnabled } from '@/lib/ludo/sounds'
 import { getSocket, online } from '@/lib/online/client'
 import { isLang, type Lang } from '@/lib/ludo/i18n'
 
@@ -115,6 +115,7 @@ interface LudoStore {
   hydrated: boolean
   soundOn: boolean
   sfxOn: boolean
+  musicOn: boolean
   hydrate: () => void
   updateProfile: (patch: Partial<Profile>) => void
   addCoins: (n: number) => void
@@ -122,6 +123,7 @@ interface LudoStore {
   refillCoins: () => void
   toggleSound: () => void
   setSfxOn: (b: boolean) => void
+  setMusicOn: (b: boolean) => void
   daily: DailyState | null
   claimDaily: () => void
 
@@ -240,24 +242,25 @@ function loadProfile(): Profile {
   }
 }
 
-/** Persisted sound preferences (master + sfx). */
+/** Persisted sound preferences (master + sfx + music). */
 interface SoundPrefs {
   soundOn: boolean
   sfxOn: boolean
+  musicOn: boolean
 }
 
 function loadSoundPrefs(): SoundPrefs {
-  if (typeof window === 'undefined') return { soundOn: true, sfxOn: true }
+  if (typeof window === 'undefined') return { soundOn: true, sfxOn: true, musicOn: true }
   try {
     const raw = localStorage.getItem('ludo.sound.v1')
     if (raw) {
       const s = JSON.parse(raw) as Partial<SoundPrefs>
-      return { soundOn: s.soundOn !== false, sfxOn: s.sfxOn !== false }
+      return { soundOn: s.soundOn !== false, sfxOn: s.sfxOn !== false, musicOn: s.musicOn !== false }
     }
   } catch {
     /* ignore */
   }
-  return { soundOn: true, sfxOn: true }
+  return { soundOn: true, sfxOn: true, musicOn: true }
 }
 
 function saveSoundPrefs(p: SoundPrefs) {
@@ -463,6 +466,7 @@ export const useLudo = create<LudoStore>((set, get) => {
         schedule(botThink(900, 1500), () => void botRoll(gen))
       } else {
         set({ canRoll: true, movableTokenIds: [], selectedDie: 0, turnDeadline: null })
+        sfx.turn()
         startTurnTimer()
       }
       return
@@ -595,7 +599,11 @@ export const useLudo = create<LudoStore>((set, get) => {
       sfx.six()
       haptic(30)
     }
+    if (state.mode === 'master' && rolled.length === 2 && rolled[0] === rolled[1]) {
+      sfx.doubles()
+    }
     if (forfeited) {
+      sfx.forfeit()
       pushFloat(`Three sixes! ${g.players[g.turn].name} loses the turn`, 'forfeit')
       if (g.players[g.turn].isBot) botEmote(g.players[g.turn].color, 'forfeit', 0.6)
       const passed = passTurn(state)
@@ -691,7 +699,11 @@ export const useLudo = create<LudoStore>((set, get) => {
         sfx.six()
         haptic(30)
       }
+      if (state.mode === 'master' && rolled.length === 2 && rolled[0] === rolled[1]) {
+        sfx.doubles()
+      }
       if (forfeited) {
+        sfx.forfeit()
         pushFloat('Three sixes! Turn forfeited', 'forfeit')
       }
       setTimeout(() => scheduleNextOnline(), 300)
@@ -756,7 +768,8 @@ export const useLudo = create<LudoStore>((set, get) => {
     online.on('game:passed', ({ state, reason }: { state: GameState; reason?: string }) => {
       set({ game: state, diceValues: [] })
       pushFloat(reason === 'forfeit' ? 'Three sixes! Turn forfeited' : 'No possible move', reason === 'forfeit' ? 'forfeit' : 'pass')
-      sfx.pass()
+      if (reason === 'forfeit') sfx.forfeit()
+      else sfx.pass()
       setTimeout(() => scheduleNextOnline(), 300)
     })
     online.on('game:state', ({ state }: { state: GameState }) => {
@@ -819,6 +832,7 @@ export const useLudo = create<LudoStore>((set, get) => {
     if (g.phase === 'roll') {
       if (isMe) {
         set({ canRoll: true })
+        sfx.turn()
         startTurnTimer()
       } else {
         set({ canRoll: false })
@@ -875,13 +889,15 @@ export const useLudo = create<LudoStore>((set, get) => {
     hydrated: false,
     soundOn: true,
     sfxOn: true,
+    musicOn: true,
     daily: null,
     hydrate: () => {
       const p = loadProfile()
       const prefs = loadSoundPrefs()
       setSfxMuted(!prefs.soundOn)
       setSfxEnabled(prefs.sfxOn)
-      set({ profile: p, daily: loadDaily(), soundOn: prefs.soundOn, sfxOn: prefs.sfxOn, hydrated: true })
+      setMusicEnabled(prefs.soundOn && prefs.musicOn)
+      set({ profile: p, daily: loadDaily(), soundOn: prefs.soundOn, sfxOn: prefs.sfxOn, musicOn: prefs.musicOn, hydrated: true })
     },
     updateProfile: (patch) => {
       set((s) => {
@@ -921,16 +937,23 @@ export const useLudo = create<LudoStore>((set, get) => {
     },
     toggleSound: () => {
       const next = !get().soundOn
-      const prefs = { soundOn: next, sfxOn: get().sfxOn }
+      const prefs = { soundOn: next, sfxOn: get().sfxOn, musicOn: get().musicOn }
       setSfxMuted(!next)
+      setMusicEnabled(next && prefs.musicOn)
       saveSoundPrefs(prefs)
       set({ soundOn: next })
     },
     setSfxOn: (b) => {
-      const prefs = { soundOn: get().soundOn, sfxOn: b }
+      const prefs = { soundOn: get().soundOn, sfxOn: b, musicOn: get().musicOn }
       setSfxEnabled(b)
       saveSoundPrefs(prefs)
       set({ sfxOn: b })
+    },
+    setMusicOn: (b) => {
+      const prefs = { soundOn: get().soundOn, sfxOn: get().sfxOn, musicOn: b }
+      setMusicEnabled(get().soundOn && b)
+      saveSoundPrefs(prefs)
+      set({ musicOn: b })
     },
 
     view: 'menu',
@@ -1026,7 +1049,11 @@ export const useLudo = create<LudoStore>((set, get) => {
         sfx.six()
         haptic(30)
       }
+      if (g.mode === 'master' && rolled.length === 2 && rolled[0] === rolled[1]) {
+        sfx.doubles()
+      }
       if (forfeited) {
+        sfx.forfeit()
         pushFloat('Three sixes! Turn forfeited', 'forfeit')
         const passed = passTurn(state)
         set({ game: passed })

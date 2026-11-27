@@ -59,6 +59,7 @@ const EN: Dict = {
   language: 'Language',
   sound: 'Sound',
   soundEffects: 'Sound effects',
+  music: 'Music',
   editProfile: 'Edit profile',
   // profile tab
   myProfile: 'MY PROFILE',
@@ -171,6 +172,7 @@ const UR: Dict = {
   language: 'زبان',
   sound: 'آواز',
   soundEffects: 'آواز کے اثرات',
+  music: 'موسیقی',
   editProfile: 'پروفائل ترتیب دیں',
   myProfile: 'میری پروفائل',
   changePhoto: 'تصویر بدلیں',
@@ -275,6 +277,7 @@ const HI: Dict = {
   language: 'भाषा',
   sound: 'ध्वनि',
   soundEffects: 'ध्वनि प्रभाव',
+  music: 'संगीत',
   editProfile: 'प्रोफ़ाइल संपादित करें',
   myProfile: 'मेरी प्रोफ़ाइल',
   changePhoto: 'फ़ोटो बदलें',

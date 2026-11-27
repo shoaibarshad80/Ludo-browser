@@ -82,6 +82,12 @@ export interface GameState {
   movesThisTurn: number
   /** monotonically increasing state version (sync/animation key) */
   version: number
+  /**
+   * Fairness counter per player: consecutive rolls without a six.
+   * Drives the dice mercy boost (see engine.rollDice). Optional so
+   * older serialized states stay compatible.
+   */
+  since6?: number[]
 }
 
 export interface GameConfig {
