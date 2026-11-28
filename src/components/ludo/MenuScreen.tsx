@@ -813,21 +813,21 @@ export default function MenuScreen() {
 
             {/* ---- SHOP ---- */}
             {tab === 'shop' && (
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {/* what you own — big, first, always visible */}
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="ls-panel flex items-center gap-2.5 rounded-2xl p-3">
-                    <Coin3D size={30} />
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="ls-panel flex items-center gap-3 rounded-2xl p-4" style={{ boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.16), 0 6px 16px rgba(8,2,24,0.35)' }}>
+                    <Coin3D size={34} />
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-wide text-fuchsia-100/50">{tr('coins')}</p>
-                      <p className="ls-font truncate text-sm text-white">{profile.coins.toLocaleString()}</p>
+                      <p className="text-[9px] uppercase tracking-wider text-fuchsia-100/50">{tr('coins')}</p>
+                      <p className="ls-font truncate text-[15px] leading-tight text-white">{profile.coins.toLocaleString()}</p>
                     </div>
                   </div>
-                  <div className="ls-panel flex items-center gap-2.5 rounded-2xl p-3">
-                    <Gem3D size={27} />
+                  <div className="ls-panel flex items-center gap-3 rounded-2xl p-4" style={{ boxShadow: 'inset 0 0 0 1px rgba(94,234,212,0.16), 0 6px 16px rgba(8,2,24,0.35)' }}>
+                    <Gem3D size={30} />
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-wide text-fuchsia-100/50">{tr('gems')}</p>
-                      <p className="ls-font truncate text-sm text-teal-100">{profile.gems.toLocaleString()}</p>
+                      <p className="text-[9px] uppercase tracking-wider text-fuchsia-100/50">{tr('gems')}</p>
+                      <p className="ls-font truncate text-[15px] leading-tight text-teal-100">{profile.gems.toLocaleString()}</p>
                     </div>
                   </div>
                 </div>
@@ -836,32 +836,32 @@ export default function MenuScreen() {
                 <motion.button
                   whileTap={{ scale: 0.97 }}
                   onClick={refillCoins}
-                  className="ls-tile-gold flex w-full items-center gap-3 rounded-2xl p-3.5 text-left"
+                  className="ls-tile-gold flex w-full items-center gap-3.5 rounded-2xl p-4 text-left"
                 >
-                  <CoinIcon size={40} animated />
+                  <CoinIcon size={44} animated />
                   <div className="min-w-0 flex-1">
-                    <p className="ls-font text-sm text-white">{tr('freeRefill')}</p>
-                    <p className="text-[10px] text-amber-100/80">{tr('tapAnytime')}</p>
+                    <p className="ls-font text-[15px] text-white">{tr('freeRefill')}</p>
+                    <p className="mt-0.5 text-[10.5px] text-amber-100/80">{tr('tapAnytime')}</p>
                   </div>
-                  <span className="ls-font shrink-0 rounded-xl bg-black/25 px-3 py-2 text-xs text-white">+{FREE_REFILL.toLocaleString()}</span>
+                  <span className="ls-font shrink-0 rounded-xl bg-black/25 px-3.5 py-2.5 text-[13px] text-white">+{FREE_REFILL.toLocaleString()}</span>
                 </motion.button>
 
                 {/* gems */}
-                <div className="ls-tile-purple flex items-center gap-3 rounded-2xl p-3.5">
-                  <GemIcon size={36} animated />
+                <div className="ls-tile-purple flex items-center gap-3.5 rounded-2xl p-4">
+                  <GemIcon size={40} animated />
                   <div className="min-w-0 flex-1">
-                    <p className="ls-font text-sm text-white">{tr('gems')}</p>
-                    <p className="text-[10px] text-fuchsia-100/75">{tr('earnGems')}</p>
+                    <p className="ls-font text-[15px] text-white">{tr('gems')}</p>
+                    <p className="mt-0.5 text-[10.5px] text-fuchsia-100/75">{tr('earnGems')}</p>
                   </div>
                 </div>
 
-                {/* more ways to earn */}
-                <div className="ls-panel rounded-2xl p-3.5">
+                {/* more ways to earn — icon chips on a divided list */}
+                <div className="ls-panel rounded-2xl p-4">
                   <p className="ls-font text-xs text-amber-200">{tr('moreWays')}</p>
-                  <ul className="mt-2 space-y-2 text-[11px] leading-relaxed text-fuchsia-50/85">
-                    <li className="flex items-center gap-2.5"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg" style={{ background: 'rgba(246,196,83,0.15)' }}><Gift size={13} className="text-amber-200" /></span> {tr('dailyChestLine')}</li>
-                    <li className="flex items-center gap-2.5"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg" style={{ background: 'rgba(246,196,83,0.15)' }}><Trophy size={13} className="text-amber-200" /></span> {tr('winOnlineLine')}</li>
-                    <li className="flex items-center gap-2.5"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg" style={{ background: 'rgba(246,196,83,0.15)' }}><IconStarGold size={14} /></span> {tr('streakStarsLine')}</li>
+                  <ul className="mt-1.5 divide-y divide-white/[0.06]">
+                    <li className="flex items-center gap-3 py-2.5 text-[11px] leading-relaxed text-fuchsia-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><Gift size={14} className="text-amber-200" /></span> {tr('dailyChestLine')}</li>
+                    <li className="flex items-center gap-3 py-2.5 text-[11px] leading-relaxed text-fuchsia-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><Trophy size={14} className="text-amber-200" /></span> {tr('winOnlineLine')}</li>
+                    <li className="flex items-center gap-3 pt-2.5 text-[11px] leading-relaxed text-fuchsia-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><IconStarGold size={15} /></span> {tr('streakStarsLine')}</li>
                   </ul>
                 </div>
               </div>
