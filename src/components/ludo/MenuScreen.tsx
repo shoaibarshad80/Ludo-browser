@@ -256,9 +256,21 @@ function LobbyPage({
     >
       {/* same desktop ambience as the lobby so the page feels native */}
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 50% 42%, rgba(255,255,255,0.10) 0%, transparent 60%)' }} />
+      {/* warm corner glow — gives the page depth instead of flat purple */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-40"
+        style={{ background: 'radial-gradient(70% 100% at 85% 0%, rgba(246,196,83,0.14) 0%, transparent 70%)' }}
+      />
       <div className="relative mx-auto flex h-full w-full max-w-[430px] flex-col">
-        {/* page header — back + title + description */}
-        <header className="shrink-0 px-3" style={{ paddingTop: 'max(env(safe-area-inset-top), 14px)' }}>
+        {/* page header — back + title + description + gold hairline */}
+        <header
+          className="shrink-0 px-4"
+          style={{
+            paddingTop: 'max(env(safe-area-inset-top), 14px)',
+            paddingBottom: '10px',
+            background: 'linear-gradient(180deg, rgba(10,4,28,0.55) 0%, rgba(10,4,28,0) 100%)',
+          }}
+        >
           <div className="flex items-center gap-3">
             <motion.button
               whileTap={{ scale: 0.9 }}
@@ -273,14 +285,19 @@ function LobbyPage({
               <ArrowLeft size={22} />
             </motion.button>
             <div className="min-w-0 flex-1">
-              <h2 className="ls-font truncate text-[19px] leading-tight text-white" style={{ textShadow: '0 2px 0 rgba(60,10,90,0.6)' }}>{title}</h2>
-              <p className="truncate text-[10px] text-fuchsia-100/65">{subtitle}</p>
+              <h2 className="ls-font truncate text-[21px] leading-tight text-white" style={{ textShadow: '0 2px 0 rgba(60,10,90,0.6)' }}>{title}</h2>
+              <p className="mt-0.5 truncate text-[10.5px] text-fuchsia-100/65">{subtitle}</p>
             </div>
             {right}
           </div>
+          {/* hairline that fades out — separates header from content without a hard line */}
+          <div
+            className="mt-2.5 h-[1.5px] w-full rounded-full"
+            style={{ background: 'linear-gradient(90deg, rgba(246,196,83,0.55) 0%, rgba(246,196,83,0.18) 55%, transparent 100%)' }}
+          />
         </header>
-        {/* page body — scrollable */}
-        <div className="ls-scroll min-h-0 flex-1 overflow-y-auto px-3 pb-10 pt-3">{children}</div>
+        {/* page body — scrollable, safe-area aware bottom */}
+        <div className="ls-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),44px)] pt-3.5">{children}</div>
       </div>
     </motion.div>
   )
