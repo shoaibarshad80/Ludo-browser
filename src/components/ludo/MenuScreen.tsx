@@ -869,19 +869,22 @@ export default function MenuScreen() {
 
             {/* ---- FRIENDS ---- */}
             {tab === 'friends' && (
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {BOT_FRIENDS.map((f) => {
                   const statusColor = f.status === 'online' ? '#4ade80' : f.status === 'in-game' ? '#f6c453' : '#64748b'
                   const statusText = f.status === 'in-game' ? `${tr('playingAt')} ${f.table}` : f.status === 'online' ? `${tr('level')} ${f.level} · ${tr('online')}` : tr('offline')
                   return (
-                    <div key={f.name} className="ls-panel flex items-center gap-3 rounded-2xl px-3 py-2.5">
+                    <div key={f.name} className="ls-panel flex items-center gap-3.5 rounded-2xl px-3.5 py-3">
                       <div className="relative shrink-0">
-                        <AvatarRing avatar={f.avatar} size={42} />
-                        <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full ring-2 ring-[#141031]" style={{ background: statusColor }} />
+                        <AvatarRing avatar={f.avatar} size={48} />
+                        <span
+                          className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full ring-2 ring-[#141031]"
+                          style={{ background: statusColor, boxShadow: f.status === 'online' ? '0 0 7px rgba(74,222,128,0.8)' : undefined }}
+                        />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="ls-font truncate text-[13px] text-white">{f.name}</p>
-                        <p className="flex items-center gap-1.5 text-[10px] text-fuchsia-100/65">
+                        <p className="ls-font truncate text-sm text-white">{f.name}</p>
+                        <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-fuchsia-100/65">
                           <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: statusColor }} />
                           <span className="truncate">{statusText}</span>
                         </p>
@@ -890,17 +893,28 @@ export default function MenuScreen() {
                         <motion.button
                           whileTap={{ scale: 0.94 }}
                           onClick={() => startVsComputer('classic', 4, 0)}
-                          className="ls-btn ls-btn-green ls-font flex shrink-0 items-center gap-1 rounded-xl px-3.5 py-2 text-[11px] text-white"
+                          className="ls-btn ls-btn-green ls-font flex shrink-0 items-center justify-center gap-1 rounded-xl px-4 py-2.5 text-[12px] text-white"
+                          style={{ minWidth: 76 }}
                         >
-                          <Zap size={12} /> {tr('play')}
+                          <Zap size={13} /> {tr('play')}
                         </motion.button>
                       )}
                     </div>
                   )
                 })}
-                <div className="rounded-2xl border border-white/10 bg-white/[0.05] px-3.5 py-3">
-                  <p className="ls-font text-[11px] text-amber-200">{tr('inviteTitle')}</p>
-                  <p className="mt-1 text-[10px] leading-relaxed text-fuchsia-100/65">{tr('inviteNote')}</p>
+                {/* invite card — dashed CTA, centered so it reads as an action, not an info box */}
+                <div
+                  className="flex flex-col items-center gap-1.5 rounded-2xl px-4 py-4 text-center"
+                  style={{
+                    border: '1.5px dashed rgba(246,196,83,0.45)',
+                    background: 'rgba(246,196,83,0.06)',
+                  }}
+                >
+                  <span className="grid h-9 w-9 place-items-center rounded-full" style={{ background: 'rgba(246,196,83,0.16)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.3)' }}>
+                    <Users size={16} className="text-amber-200" />
+                  </span>
+                  <p className="ls-font text-[12px] text-amber-200">{tr('inviteTitle')}</p>
+                  <p className="text-[10px] leading-relaxed text-fuchsia-100/65">{tr('inviteNote')}</p>
                 </div>
               </div>
             )}
