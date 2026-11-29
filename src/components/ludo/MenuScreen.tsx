@@ -1045,67 +1045,67 @@ export default function MenuScreen() {
 
             {/* ---- CHEST (daily reward) ---- */}
             {tab === 'chest' && (
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {/* what you get today — chest + day + amount */}
-                <div className="ls-tile-gold relative flex flex-col items-center gap-2 overflow-hidden rounded-3xl py-6">
+                <div className="ls-tile-gold relative flex flex-col items-center gap-2.5 overflow-hidden rounded-3xl py-7">
                   <motion.span
                     animate={dailyClaimable ? { rotate: [0, -7, 7, 0], scale: [1, 1.06, 1] } : undefined}
                     transition={{ repeat: Infinity, duration: 2.2 }}
                   >
-                    <ChestArt size={92} />
+                    <ChestArt size={104} />
                   </motion.span>
-                  <span className="ls-font text-lg text-white" style={{ textShadow: '0 2px 0 rgba(150,80,0,0.7)' }}>
+                  <span className="ls-font text-xl text-white" style={{ textShadow: '0 2px 0 rgba(150,80,0,0.7)' }}>
                     {tr('day')} {(daily?.streak ?? 0) + 1}
                   </span>
-                  <span className="flex items-center gap-1.5 text-sm text-amber-100/90">
-                    <CoinIcon size={15} />
+                  <span className="ls-font flex items-center gap-1.5 rounded-full bg-black/25 px-3.5 py-1.5 text-sm text-amber-100/90">
+                    <CoinIcon size={16} />
                     {DAILY_REWARDS[daily ? Math.min(6, daily.streak) : 0].toLocaleString()} {tr('coinsShort')}
                   </span>
                 </div>
 
-                {/* one obvious claim action */}
+                {/* one obvious claim action — glows while unclaimed */}
                 <motion.button
                   whileTap={{ scale: 0.97 }}
                   onClick={claimDaily}
                   disabled={!dailyClaimable}
-                  className={`ls-font flex w-full items-center justify-center gap-2 rounded-2xl py-4 text-base text-white ${dailyClaimable ? 'ls-btn ls-btn-gold' : ''}`}
-                  style={dailyClaimable ? undefined : { background: 'rgba(255,255,255,0.08)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0.15)', opacity: 0.75 }}
+                  className={`ls-font flex w-full items-center justify-center gap-2 rounded-2xl py-[18px] text-lg text-white ${dailyClaimable ? 'ls-btn ls-btn-gold' : ''}`}
+                  style={dailyClaimable ? { boxShadow: '0 6px 0 #93440a, 0 10px 26px rgba(246,196,83,0.35), inset 0 2px 0 rgba(255,255,255,0.45)' } : { background: 'rgba(255,255,255,0.08)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0.15)', opacity: 0.75 }}
                 >
                   {dailyClaimable ? (
-                    <><Gift size={18} /> {tr('claim')} · {DAILY_REWARDS[daily ? Math.min(6, daily.streak) : 0].toLocaleString()} {tr('coinsShort')}</>
+                    <><Gift size={19} /> {tr('claim')} · {DAILY_REWARDS[daily ? Math.min(6, daily.streak) : 0].toLocaleString()} {tr('coinsShort')}</>
                   ) : (
-                    <><Clock size={18} /> {tr('claimedBack')}</>
+                    <><Clock size={19} /> {tr('claimedBack')}</>
                   )}
                 </motion.button>
 
                 {/* 7-day streak — today rings gold */}
-                <div className="ls-panel rounded-2xl p-3.5">
-                  <p className="ls-font mb-2 text-xs text-amber-200">{tr('streakStars')}</p>
-                  <div className="grid grid-cols-7 gap-1">
+                <div className="ls-panel rounded-2xl p-4">
+                  <p className="ls-font mb-2.5 text-xs text-amber-200">{tr('streakStars')}</p>
+                  <div className="grid grid-cols-7 gap-1.5">
                     {DAILY_REWARDS.map((r, i) => {
                       const reached = (daily?.streak ?? 0) > i || (dailyClaimable && (daily?.streak ?? 0) === i)
                       const isToday = dailyClaimable && (daily?.streak ?? 0) === i
                       return (
                         <div key={i} className="flex flex-col items-center gap-1">
                           <span
-                            className={`ls-font grid h-9 w-full place-items-center rounded-lg text-[9px] ${reached ? 'text-amber-100' : 'text-fuchsia-100/40'}`}
+                            className={`ls-font grid h-10 w-full place-items-center rounded-xl text-[10px] ${reached ? 'text-amber-100' : 'text-fuchsia-100/40'}`}
                             style={{
                               background: reached ? 'linear-gradient(180deg,#a94b12,#7c1f6e)' : 'rgba(0,0,0,0.28)',
                               boxShadow: isToday
-                                ? 'inset 0 0 0 1.5px rgba(255,224,138,0.55), 0 0 0 2px #f6c453'
+                                ? 'inset 0 0 0 1.5px rgba(255,224,138,0.55), 0 0 0 2px #f6c453, 0 0 10px rgba(246,196,83,0.5)'
                                 : reached ? 'inset 0 0 0 1.5px rgba(255,224,138,0.55)' : 'inset 0 0 0 1px rgba(255,255,255,0.1)',
                             }}
                           >
                             {r >= 1000 ? `${r / 1000}k` : r}
                           </span>
-                          <span className={`text-[7px] uppercase ${isToday ? 'ls-font font-bold text-amber-300' : 'text-fuchsia-100/50'}`}>
+                          <span className={`text-[7.5px] uppercase ${isToday ? 'ls-font font-bold text-amber-300' : 'text-fuchsia-100/50'}`}>
                             {isToday ? tr('today') : `D${i + 1}`}
                           </span>
                         </div>
                       )
                     })}
                   </div>
-                  <p className="mt-2 text-[10px] leading-relaxed text-fuchsia-100/60">{tr('chestNote')}</p>
+                  <p className="mt-2.5 text-[10px] leading-relaxed text-fuchsia-100/60">{tr('chestNote')}</p>
                 </div>
               </div>
             )}
