@@ -921,19 +921,19 @@ export default function MenuScreen() {
 
             {/* ---- PROFILE ---- */}
             {tab === 'profile' && (
-              <div className="space-y-3">
-                <div className="ls-panel rounded-2xl p-3.5">
-                  <div className="flex items-center gap-3.5">
+              <div className="space-y-3.5">
+                <div className="ls-panel rounded-2xl p-4">
+                  <div className="flex items-center gap-4">
                     <div className="relative shrink-0">
-                      <AvatarRing avatar={profile.avatar} size={64} />
+                      <AvatarRing avatar={profile.avatar} size={72} />
                       <button
                         onClick={() => fileRef.current?.click()}
-                        className="absolute -bottom-1.5 -right-1.5 grid h-8 w-8 place-items-center rounded-full text-white"
+                        className="absolute -bottom-1.5 -right-1.5 grid h-9 w-9 place-items-center rounded-full text-white"
                         style={{ background: 'linear-gradient(180deg,#a05ce8,#5b1fa8)', border: '2px solid rgba(255,255,255,0.85)', boxShadow: '0 3px 8px rgba(10,2,30,0.5)' }}
                         aria-label={tr('changePhoto')}
                         title={tr('changePhoto')}
                       >
-                        <Camera size={14} />
+                        <Camera size={15} />
                       </button>
                       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={pickPhoto} />
                     </div>
@@ -941,21 +941,24 @@ export default function MenuScreen() {
                       <input
                         value={profile.name}
                         onChange={(e) => updateProfile({ name: e.target.value.slice(0, 14) })}
-                        className="ls-glass-input ls-font w-full rounded-xl px-3 py-2 text-sm font-bold text-white"
+                        className="ls-glass-input ls-font w-full rounded-xl px-3 py-2.5 text-[15px] font-bold text-white"
                         aria-label={tr('yourName')}
                         maxLength={14}
                         placeholder={tr('yourName')}
                       />
-                      <p className="ls-font mt-1.5 text-[10px] text-amber-200/85">LV {lvl.level} · {rankTitle(lvl.level)}</p>
-                      {/* XP progress — visual bar, not just numbers */}
-                      <div className="mt-1 h-[7px] w-full overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.14)', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.35)' }}>
-                        <div className="h-full rounded-full" style={{ width: `${Math.max(6, lvl.pct)}%`, background: 'linear-gradient(90deg,#ffd76e,#ff9d3c)' }} />
+                      <p className="ls-font mt-2 text-[11px] text-amber-200/85">LV {lvl.level} · {rankTitle(lvl.level)}</p>
+                      {/* XP progress — visual bar with the percentage riding on the right */}
+                      <div className="mt-1.5 flex items-center gap-2">
+                        <div className="h-2.5 min-w-0 flex-1 overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.14)', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.35)' }}>
+                          <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${Math.max(6, lvl.pct)}%`, background: 'linear-gradient(90deg,#ffd76e,#ff9d3c)', boxShadow: '0 0 6px rgba(255,157,60,0.5)' }} />
+                        </div>
+                        <span className="ls-font shrink-0 text-[9px] text-amber-100/90">{Math.round(lvl.pct)}%</span>
                       </div>
-                      <p className="mt-1 text-[9px] text-fuchsia-100/60">{lvl.xpNow}/{lvl.xpNeed} XP · {tr('toLevel')} {lvl.level + 1}</p>
+                      <p className="mt-1 text-[9.5px] text-fuchsia-100/60">{lvl.xpNow}/{lvl.xpNeed} XP · {tr('toLevel')} {lvl.level + 1}</p>
                       {hasPhoto && (
                         <button
                           onClick={() => { updateProfile({ avatar: AVATARS[0] }); sfx.click() }}
-                          className="ls-font mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[8.5px] text-fuchsia-100/80 ring-1 ring-white/15"
+                          className="ls-font mt-2 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[8.5px] text-fuchsia-100/80 ring-1 ring-white/15"
                         >
                           <Trash2 size={9} /> {tr('removePhoto')}
                         </button>
@@ -964,9 +967,9 @@ export default function MenuScreen() {
                   </div>
                 </div>
 
-                <div className="ls-panel rounded-2xl p-3.5">
-                  <p className="ls-font mb-2 text-xs text-amber-200">{tr('stats')}</p>
-                  <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="ls-panel rounded-2xl p-4">
+                  <p className="ls-font mb-2.5 text-xs text-amber-200">{tr('stats')}</p>
+                  <div className="grid grid-cols-3 gap-2.5 text-center">
                     {([
                       { label: tr('gamesPlayed'), value: totalGames, tone: 'text-white' },
                       { label: tr('wins'), value: profile.wins, tone: 'text-emerald-300' },
@@ -975,9 +978,9 @@ export default function MenuScreen() {
                       { label: tr('bestStreak'), value: bestStreak, tone: 'text-orange-300' },
                       { label: tr('level'), value: lvl.level, tone: 'text-violet-300' },
                     ] as Array<{ label: string; value: React.ReactNode; tone: string }>).map((s) => (
-                      <div key={s.label} className="ls-panel rounded-xl py-2">
-                        <p className={`ls-font text-base ${s.tone}`}>{s.value}</p>
-                        <p className="text-[8px] uppercase tracking-wide text-fuchsia-100/50">{s.label}</p>
+                      <div key={s.label} className="ls-panel rounded-xl py-2.5" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.07)' }}>
+                        <p className={`ls-font text-lg leading-tight ${s.tone}`}>{s.value}</p>
+                        <p className="mt-0.5 text-[8px] uppercase tracking-wide text-fuchsia-100/50">{s.label}</p>
                       </div>
                     ))}
                   </div>
@@ -991,18 +994,18 @@ export default function MenuScreen() {
                   onPlay={() => { setSheet('table4'); setSheetMode('classic'); sfx.click() }}
                 />
 
-                <div className="ls-panel rounded-2xl p-3.5">
-                  <p className="ls-font mb-2 text-xs text-amber-200">{tr('chooseAvatar')}</p>
-                  <div className="flex flex-wrap gap-2">
+                <div className="ls-panel rounded-2xl p-4">
+                  <p className="ls-font mb-2.5 text-xs text-amber-200">{tr('chooseAvatar')}</p>
+                  <div className="flex flex-wrap gap-2.5">
                     {AVATARS.map((a) => (
                       <motion.button
                         key={a}
                         whileTap={{ scale: 0.9 }}
                         onClick={() => { updateProfile({ avatar: a }); sfx.click() }}
-                        className="grid h-10 w-10 place-items-center rounded-full text-xl"
+                        className="grid h-11 w-11 place-items-center rounded-full text-xl transition-shadow"
                         style={
                           profile.avatar === a
-                            ? { background: 'rgba(246,196,83,0.22)', boxShadow: '0 0 0 2.5px #f6c453' }
+                            ? { background: 'rgba(246,196,83,0.22)', boxShadow: '0 0 0 2.5px #f6c453, 0 0 12px rgba(246,196,83,0.45)' }
                             : { background: 'rgba(255,255,255,0.06)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0.2)' }
                         }
                         aria-label={`Choose avatar ${a}`}
@@ -1013,25 +1016,25 @@ export default function MenuScreen() {
                   </div>
                 </div>
 
-                <div className="ls-panel rounded-2xl p-3.5">
-                  <p className="ls-font mb-2 text-xs text-amber-200">{tr('achievements')}</p>
-                  <div className="space-y-2">
+                <div className="ls-panel rounded-2xl p-4">
+                  <p className="ls-font mb-2.5 text-xs text-amber-200">{tr('achievements')}</p>
+                  <div className="space-y-2.5">
                     {ACHIEVEMENTS.map((a) => {
                       const val = a.progress({ wins: profile.wins, losses: profile.losses, coins: profile.coins, gems: profile.gems })
                       const done = val >= a.goal
                       return (
-                        <div key={a.id} className="flex items-center gap-2.5">
-                          <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl text-lg ${done ? 'bg-amber-400/20 ring-1 ring-amber-300/50' : 'bg-white/5 ring-1 ring-white/10'}`}>{a.icon}</span>
+                        <div key={a.id} className="flex items-center gap-3">
+                          <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-lg ${done ? 'bg-amber-400/20 ring-1 ring-amber-300/50' : 'bg-white/5 ring-1 ring-white/10'}`}>{a.icon}</span>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center justify-between gap-2">
-                              <p className="ls-font truncate text-[11px] text-white">{a.name}</p>
+                              <p className="ls-font truncate text-[11.5px] text-white">{a.name}</p>
                               {done && <Check size={13} className="shrink-0 text-emerald-400" />}
                             </div>
-                            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-black/30">
-                              <div className="h-full rounded-full" style={{ width: `${Math.min(100, (val / a.goal) * 100)}%`, background: 'linear-gradient(90deg,#34d399,#f6c453)' }} />
+                            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/30">
+                              <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${Math.min(100, (val / a.goal) * 100)}%`, background: 'linear-gradient(90deg,#34d399,#f6c453)' }} />
                             </div>
                           </div>
-                          <span className="text-[8px] text-fuchsia-100/50">{Math.min(val, a.goal).toLocaleString()}/{a.goal.toLocaleString()}</span>
+                          <span className="text-[8.5px] text-fuchsia-100/50">{Math.min(val, a.goal).toLocaleString()}/{a.goal.toLocaleString()}</span>
                         </div>
                       )
                     })}
