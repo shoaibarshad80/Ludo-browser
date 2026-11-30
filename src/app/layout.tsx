@@ -25,7 +25,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  themeColor: "#070a18",
+  themeColor: "#071210",
 };
 
 // static-export base path (also used by the SW registration + manifest links)

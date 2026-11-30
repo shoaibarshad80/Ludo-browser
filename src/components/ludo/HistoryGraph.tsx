@@ -56,12 +56,12 @@ export default function HistoryGraph({
     <div className="ls-panel rounded-2xl p-3.5">
       <div className="mb-1.5 flex items-center justify-between">
         <p className="ls-font text-xs text-amber-200">{title}</p>
-        <span className="text-[9px] text-fuchsia-100/50">{history.length} recorded</span>
+        <span className="text-[9px] text-teal-50/50">{history.length} recorded</span>
       </div>
       {pts.length === 0 ? (
         <div className="flex flex-col items-center gap-2 py-4">
           <span className="text-2xl" aria-hidden>🎲</span>
-          <p className="max-w-[220px] text-center text-[11px] leading-relaxed text-fuchsia-100/50">{empty}</p>
+          <p className="max-w-[220px] text-center text-[11px] leading-relaxed text-teal-50/50">{empty}</p>
           {onPlay && (
             <button
               onClick={onPlay}
@@ -108,7 +108,7 @@ export default function HistoryGraph({
             <polyline
               points={balances.map((v, i) => `${x(i)},${y(v)}`).join(' ')}
               fill="none"
-              stroke="#c4b5fd"
+              stroke="#5eead4"
               strokeWidth="2.4"
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -142,7 +142,7 @@ export default function HistoryGraph({
           </svg>
           {/* W/L streak row */}
           <div className="mt-2 flex items-center gap-1.5 border-t border-white/10 pt-2">
-            <span className="text-[9px] uppercase tracking-wide text-fuchsia-100/50">W/L</span>
+            <span className="text-[9px] uppercase tracking-wide text-teal-50/50">W/L</span>
             {pts.map((p, i) => (
               <span
                 key={i}
@@ -151,7 +151,7 @@ export default function HistoryGraph({
                 style={{ background: p.won ? '#34d399' : '#f87171' }}
               />
             ))}
-            <span className="ls-font ml-auto text-[10px] text-fuchsia-100/70">
+            <span className="ls-font ml-auto text-[10px] text-teal-50/70">
               {pts.filter((p) => p.won).length}/{pts.length} won
             </span>
           </div>

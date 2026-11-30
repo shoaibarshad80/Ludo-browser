@@ -75,16 +75,16 @@ export function LudoLogo({ compact = false }: { compact?: boolean }) {
         animate={compact ? undefined : { rotate: [0, -4, 4, 0] }}
         transition={compact ? undefined : { repeat: Infinity, duration: 5, ease: 'easeInOut' }}
       >
-        <rect x="5" y="5" width="38" height="38" rx="11" fill="url(#logo-dice)" stroke="#c4b5fd" strokeWidth="2" />
-        <circle cx="16" cy="16" r="3.6" fill="#f8f6ff" />
-        <circle cx="32" cy="32" r="3.6" fill="#f8f6ff" />
-        <circle cx="32" cy="16" r="3.6" fill="#f8f6ff" />
-        <circle cx="16" cy="32" r="3.6" fill="#f8f6ff" />
+        <rect x="5" y="5" width="38" height="38" rx="11" fill="url(#logo-dice)" stroke="#99f6e4" strokeWidth="2" />
+        <circle cx="16" cy="16" r="3.6" fill="#f0fdfa" />
+        <circle cx="32" cy="32" r="3.6" fill="#f0fdfa" />
+        <circle cx="32" cy="16" r="3.6" fill="#f0fdfa" />
+        <circle cx="16" cy="32" r="3.6" fill="#f0fdfa" />
         <circle cx="24" cy="24" r="3.6" fill="#ffd75e" />
         <defs>
           <linearGradient id="logo-dice" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#8b5cf6" />
-            <stop offset="1" stopColor="#5b21b6" />
+            <stop offset="0" stopColor="#2dd4bf" />
+            <stop offset="1" stopColor="#0f766e" />
           </linearGradient>
         </defs>
       </motion.svg>
@@ -181,13 +181,13 @@ export function LevelBadge({ level, size = 26 }: { level: number; size?: number 
 
 export function Tag({
   children,
-  tone = 'violet',
+  tone = 'teal',
 }: {
   children: React.ReactNode
-  tone?: 'violet' | 'gold' | 'green' | 'red' | 'slate'
+  tone?: 'teal' | 'gold' | 'green' | 'red' | 'slate'
 }) {
   const tones: Record<string, string> = {
-    violet: 'bg-violet-500/20 text-violet-200 ring-violet-400/40',
+    teal: 'bg-teal-500/20 text-teal-200 ring-teal-400/40',
     gold: 'bg-amber-400/15 text-amber-200 ring-amber-300/40',
     green: 'bg-emerald-500/15 text-emerald-200 ring-emerald-400/40',
     red: 'bg-rose-500/15 text-rose-200 ring-rose-400/40',
@@ -222,8 +222,8 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
     <svg viewBox="0 0 100 100" width={size} height={size} className="drop-shadow-[0_6px_14px_rgba(2,4,16,0.5)]">
       <defs>
         <linearGradient id="mi-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1c2246" />
-          <stop offset="1" stopColor="#0d0a24" />
+          <stop offset="0" stopColor="#16303e" />
+          <stop offset="1" stopColor="#0a161f" />
         </linearGradient>
         <linearGradient id="mi-gold" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffe08a" />
@@ -233,7 +233,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'classic' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <rect x="16" y="16" width="24" height="24" rx="5" fill={R} />
           <rect x="60" y="16" width="24" height="24" rx="5" fill={G} />
           <rect x="60" y="60" width="24" height="24" rx="5" fill={Y} />
@@ -249,7 +249,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'quick' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <path d="M56 14L34 52h14l-6 32 26-40H52z" fill="url(#mi-gold)" stroke="#b7850f" strokeWidth="1.5" />
           <circle cx="26" cy="26" r="8" fill={R} />
           <circle cx="26" cy="74" r="8" fill={B} />
@@ -260,7 +260,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'master' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <rect x="18" y="34" width="30" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" transform="rotate(-10 33 49)" />
           <rect x="52" y="36" width="30" height="30" rx="7" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" transform="rotate(9 67 51)" />
           <circle cx="26" cy="44" r="3.4" fill="#1d2433" />
@@ -277,7 +277,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'duel' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <circle cx="34" cy="42" r="15" fill={R} stroke="#ff9d92" strokeWidth="2.5" />
           <circle cx="66" cy="58" r="15" fill={B} stroke="#9ecdf7" strokeWidth="2.5" />
           <path d="M46 22l2.5 5.8 6.3.8-4.6 4.3 1.2 6.2-5.4-3-5.4 3 1.2-6.2-4.6-4.3 6.3-.8z" fill="url(#mi-gold)" />
@@ -287,7 +287,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'party' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <circle cx="34" cy="32" r="12" fill={R} stroke="#ff9d92" strokeWidth="2.5" />
           <circle cx="66" cy="32" r="12" fill={G} stroke="#a4dd9f" strokeWidth="2.5" />
           <circle cx="34" cy="64" r="12" fill={B} stroke="#9ecdf7" strokeWidth="2.5" />
@@ -299,7 +299,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'team' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <circle cx="30" cy="30" r="11" fill={R} stroke="#ff9d92" strokeWidth="2.5" />
           <circle cx="48" cy="30" r="11" fill={Y} stroke="#ffefad" strokeWidth="2.5" />
           <circle cx="52" cy="66" r="11" fill={G} stroke="#a4dd9f" strokeWidth="2.5" />
@@ -311,7 +311,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'practice' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <rect x="22" y="26" width="34" height="34" rx="8" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
           <circle cx="31" cy="35" r="3.6" fill="#1d2433" />
           <circle cx="47" cy="51" r="3.6" fill="#1d2433" />
@@ -328,7 +328,7 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
 
       {kind === 'private' && (
         <g>
-          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,163,255,0.3)" strokeWidth="2" />
+          <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
           <rect x="26" y="40" width="48" height="34" rx="9" fill="url(#mi-gold)" stroke="#b7850f" strokeWidth="2" />
           <path d="M36 40v-7a14 14 0 0128 0v7" fill="none" stroke="url(#mi-gold)" strokeWidth="6" />
           <circle cx="50" cy="54" r="5" fill="#8a5a08" />

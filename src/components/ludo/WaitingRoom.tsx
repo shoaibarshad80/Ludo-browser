@@ -40,7 +40,7 @@ export default function WaitingRoom() {
     return (
       <div className="grid h-full place-items-center">
         <div className="ls-panel flex items-center gap-3 rounded-2xl px-6 py-4 text-sm text-indigo-100">
-          <Loader2 size={16} className="animate-spin text-violet-300" />
+          <Loader2 size={16} className="animate-spin text-teal-300" />
           Leaving room...
         </div>
       </div>
@@ -62,7 +62,7 @@ export default function WaitingRoom() {
     <div className="relative grid h-full place-items-center overflow-hidden px-4 py-8">
       <div className="ls-starfield" />
       <motion.div
-        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-violet-600/20 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-teal-600/20 blur-3xl"
         animate={{ scale: [1, 1.15, 1] }}
         transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
       />
@@ -127,14 +127,14 @@ export default function WaitingRoom() {
           <motion.div
             className="absolute left-1/2 top-1/2 grid h-[38%] w-[38%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-center"
             style={{
-              background: 'radial-gradient(circle at 35% 30%, rgba(139,92,246,0.4), rgba(30,20,80,0.85))',
-              boxShadow: '0 0 30px rgba(124,58,237,0.35), inset 0 0 0 2px rgba(196,181,253,0.4)',
+              background: 'radial-gradient(circle at 35% 30%, rgba(20,184,166,0.4), rgba(8,52,46,0.85))',
+              boxShadow: '0 0 30px rgba(20,184,166,0.35), inset 0 0 0 2px rgba(153,246,228,0.4)',
             }}
             animate={{ scale: [1, 1.04, 1] }}
             transition={{ repeat: Infinity, duration: 3.2, ease: 'easeInOut' }}
           >
             <div>
-              <p className="ls-font text-[9px] uppercase tracking-widest text-violet-200/80">Prize Pot</p>
+              <p className="ls-font text-[9px] uppercase tracking-widest text-teal-200/80">Prize Pot</p>
               <p className="ls-font flex items-center justify-center gap-1 text-lg text-amber-200">
                 <CoinIcon size={15} /> {(lobby.stake * lobby.seats).toLocaleString()}
               </p>
@@ -249,7 +249,7 @@ export default function WaitingRoom() {
             </button>
           ) : (
             <div className="ls-chip flex flex-[2] items-center justify-center gap-2 rounded-xl py-3 text-sm text-indigo-200/80">
-              <Loader2 size={14} className="animate-spin text-violet-300" /> Waiting for host...
+              <Loader2 size={14} className="animate-spin text-teal-300" /> Waiting for host...
             </div>
           )}
         </div>

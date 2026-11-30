@@ -10,7 +10,7 @@ import type { WinData } from '@/stores/ludoStore'
 import { COLOR_HEX } from '@/lib/ludo/board'
 import { useLudo } from '@/stores/ludoStore'
 
-const CONFETTI_COLORS = ['#ffd23e', '#e5453c', '#46a848', '#2a8ee0', '#ff8fab', '#a78bfa', '#5eead4']
+const CONFETTI_COLORS = ['#ffd23e', '#e5453c', '#46a848', '#2a8ee0', '#ff8fab', '#fb7185', '#5eead4']
 
 function Confetti({ n = 60 }: { n?: number }) {
   const pieces = useMemo(
@@ -58,7 +58,7 @@ export default function WinOverlay({ win, isOnline }: { win: WinData; isOnline: 
         transition={{ type: 'spring', stiffness: 220, damping: 20 }}
         className="ls-panel ls-panel-gold relative mx-4 w-full max-w-sm overflow-hidden rounded-3xl p-6 text-center"
         style={{
-          background: 'linear-gradient(170deg, rgba(38,33,88,0.96) 0%, rgba(22,20,56,0.96) 55%, rgba(14,12,40,0.96) 100%)',
+          background: 'linear-gradient(170deg, rgba(8,42,37,0.96) 0%, rgba(5,28,25,0.96) 55%, rgba(3,18,16,0.96) 100%)',
           boxShadow: `0 0 60px ${c.glow}, 0 24px 50px rgba(2,4,16,0.7), inset 0 2px 0 rgba(255,230,180,0.2)`,
         }}
       >

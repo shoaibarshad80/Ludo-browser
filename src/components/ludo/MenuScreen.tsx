@@ -3,7 +3,7 @@
 // ============================================================
 // HOME LOBBY — Ludo STAR style
 // Fixed-size (fills viewport, NO page scroll), phone-format
-// column identical on desktop. Magenta/purple play-first theme.
+// column identical on desktop. Midnight jade dark-teal theme (no purple).
 // Focused play area — ONLY the four playable modes are shown:
 //   2 PLAYER · 4 PLAYER · PRIVATE TABLE · OFFLINE
 // Chrome: top currency bar, player row, a centered LUDO hero
@@ -128,7 +128,7 @@ function ModePicker({
           >
             <ModeIllustration kind={m} size={34} />
             <span className="ls-font text-[12.5px] leading-none">{m.toUpperCase()}</span>
-            <span className="min-h-[24px] px-0.5 text-center text-[9px] leading-tight text-fuchsia-100/65">{tr(MODE_DESC_KEY[m])}</span>
+            <span className="min-h-[24px] px-0.5 text-center text-[9px] leading-tight text-teal-50/65">{tr(MODE_DESC_KEY[m])}</span>
           </button>
         ))}
       </div>
@@ -171,7 +171,7 @@ function StakePicker({
 }
 
 // floating side-rail icon button (44px touch target) that flanks the play tiles
-type SideTone = 'gold' | 'purple' | 'green' | 'blue'
+type SideTone = 'gold' | 'rose' | 'green' | 'blue'
 
 function SideRailButton({
   label,
@@ -190,7 +190,7 @@ function SideRailButton({
 }) {
   const tones: Record<SideTone, { bg: string; edge: string }> = {
     gold: { bg: 'linear-gradient(180deg,#ffe08a 0%,#f0a10c 58%,#df8f0b 100%)', edge: '#a05f08' },
-    purple: { bg: 'linear-gradient(180deg,#b06ef5 0%,#7c2fd4 55%,#5b1fa8 100%)', edge: '#3b1580' },
+    rose: { bg: 'linear-gradient(180deg,#f27fae 0%,#d64778 55%,#b02a5c 100%)', edge: '#7c1740' },
     green: { bg: 'linear-gradient(180deg,#5fd47c 0%,#2f9e57 55%,#1f7d41 100%)', edge: '#16632f' },
     blue: { bg: 'linear-gradient(180deg,#5ec8f5 0%,#2b8fd6 55%,#1673c9 100%)', edge: '#0d4f8a' },
   }
@@ -256,7 +256,7 @@ function LobbyPage({
     >
       {/* same desktop ambience as the lobby so the page feels native */}
       <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 50% 42%, rgba(255,255,255,0.10) 0%, transparent 60%)' }} />
-      {/* warm corner glow — gives the page depth instead of flat purple */}
+      {/* warm corner glow — gives the page depth on the dark jade lobby */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-40"
         style={{ background: 'radial-gradient(70% 100% at 85% 0%, rgba(246,196,83,0.14) 0%, transparent 70%)' }}
@@ -286,7 +286,7 @@ function LobbyPage({
             </motion.button>
             <div className="min-w-0 flex-1">
               <h2 className="ls-font truncate text-[21px] leading-tight text-white" style={{ textShadow: '0 2px 0 rgba(60,10,90,0.6)' }}>{title}</h2>
-              <p className="mt-0.5 truncate text-[10.5px] text-fuchsia-100/65">{subtitle}</p>
+              <p className="mt-0.5 truncate text-[10.5px] text-teal-50/65">{subtitle}</p>
             </div>
             {right}
           </div>
@@ -503,7 +503,7 @@ export default function MenuScreen() {
               <motion.button
                 whileTap={{ scale: 0.9 }}
                 onClick={() => { setSettingsOpen((o) => !o); sfx.click() }}
-                className="ls-lobby-chip grid h-10 w-10 place-items-center rounded-full text-fuchsia-100"
+                className="ls-lobby-chip grid h-10 w-10 place-items-center rounded-full text-teal-100"
                 aria-label={tr('settings')}
               >
                 <Settings size={22} />
@@ -532,16 +532,16 @@ export default function MenuScreen() {
                     <div className="mx-2 my-2 border-t border-white/10" />
                     <button
                       onClick={() => { toggleSound(); sfx.click(); haptic(8) }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-teal-50 transition hover:bg-white/10"
                     >
-                      <span className="flex items-center gap-2.5">{soundOn ? <Volume2 size={15} className="text-amber-200" /> : <VolumeX size={15} className="text-fuchsia-100/50" />}{tr('sound')}</span>
+                      <span className="flex items-center gap-2.5">{soundOn ? <Volume2 size={15} className="text-amber-200" /> : <VolumeX size={15} className="text-teal-50/50" />}{tr('sound')}</span>
                       <span className={`ls-switch ${soundOn ? 'ls-switch-on' : ''}`}>
                         <span className="ls-switch-dot" />
                       </span>
                     </button>
                     <button
                       onClick={() => { setSfxOn(!sfxOn); sfx.click(); haptic(8) }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-teal-50 transition hover:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5"><Zap size={15} className="text-amber-200" />{tr('soundEffects')}</span>
                       <span className={`ls-switch ${sfxOn ? 'ls-switch-on' : ''}`}>
@@ -550,7 +550,7 @@ export default function MenuScreen() {
                     </button>
                     <button
                       onClick={() => { setMusicOn(!musicOn); sfx.click(); haptic(8) }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-teal-50 transition hover:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5"><Music size={15} className="text-amber-200" />{tr('music')}</span>
                       <span className={`ls-switch ${musicOn ? 'ls-switch-on' : ''}`}>
@@ -560,10 +560,10 @@ export default function MenuScreen() {
                     <div className="mx-2 my-2 border-t border-white/10" />
                     <button
                       onClick={() => { setTab('profile'); setSettingsOpen(false); sfx.click() }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-teal-50 transition hover:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5"><Camera size={15} className="text-amber-200" />{tr('editProfile')}</span>
-                      <ChevronRight size={15} className="text-fuchsia-200" />
+                      <ChevronRight size={15} className="text-teal-200" />
                     </button>
                   </motion.div>
                 )}
@@ -628,7 +628,7 @@ export default function MenuScreen() {
               <SideRailButton label={tr('dailyReward')} tone="gold" badge={dailyClaimable ? 1 : 0} onClick={() => setTab('chest')}>
                 <Gift size={20} />
               </SideRailButton>
-              <SideRailButton label={tr('winStars')} tone="purple" onClick={() => setPage('ranks')}>
+              <SideRailButton label={tr('winStars')} tone="rose" onClick={() => setPage('ranks')}>
                 <Trophy size={20} />
               </SideRailButton>
             </div>
@@ -701,7 +701,7 @@ export default function MenuScreen() {
 
             <button
               onClick={() => { setSheet('private'); sfx.click(); haptic(10) }}
-              className="ls-tile-purple ls-shine ls-rise relative flex h-full min-h-[88px] flex-col overflow-hidden rounded-2xl p-1.5"
+              className="ls-tile-rose ls-shine ls-rise relative flex h-full min-h-[88px] flex-col overflow-hidden rounded-2xl p-1.5"
               style={{ '--d': '140ms' } as React.CSSProperties}
               aria-label="Open private table"
             >
@@ -836,14 +836,14 @@ export default function MenuScreen() {
                   <div className="ls-panel flex items-center gap-3 rounded-2xl p-4" style={{ boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.16), 0 6px 16px rgba(8,2,24,0.35)' }}>
                     <Coin3D size={34} />
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-wider text-fuchsia-100/50">{tr('coins')}</p>
+                      <p className="text-[9px] uppercase tracking-wider text-teal-50/50">{tr('coins')}</p>
                       <p className="ls-font truncate text-[15px] leading-tight text-white">{profile.coins.toLocaleString()}</p>
                     </div>
                   </div>
                   <div className="ls-panel flex items-center gap-3 rounded-2xl p-4" style={{ boxShadow: 'inset 0 0 0 1px rgba(94,234,212,0.16), 0 6px 16px rgba(8,2,24,0.35)' }}>
                     <Gem3D size={30} />
                     <div className="min-w-0">
-                      <p className="text-[9px] uppercase tracking-wider text-fuchsia-100/50">{tr('gems')}</p>
+                      <p className="text-[9px] uppercase tracking-wider text-teal-50/50">{tr('gems')}</p>
                       <p className="ls-font truncate text-[15px] leading-tight text-teal-100">{profile.gems.toLocaleString()}</p>
                     </div>
                   </div>
@@ -864,11 +864,11 @@ export default function MenuScreen() {
                 </motion.button>
 
                 {/* gems */}
-                <div className="ls-tile-purple flex items-center gap-3.5 rounded-2xl p-4">
+                <div className="ls-tile-rose flex items-center gap-3.5 rounded-2xl p-4">
                   <GemIcon size={40} animated />
                   <div className="min-w-0 flex-1">
                     <p className="ls-font text-[15px] text-white">{tr('gems')}</p>
-                    <p className="mt-0.5 text-[10.5px] text-fuchsia-100/75">{tr('earnGems')}</p>
+                    <p className="mt-0.5 text-[10.5px] text-teal-50/75">{tr('earnGems')}</p>
                   </div>
                 </div>
 
@@ -876,9 +876,9 @@ export default function MenuScreen() {
                 <div className="ls-panel rounded-2xl p-4">
                   <p className="ls-font text-xs text-amber-200">{tr('moreWays')}</p>
                   <ul className="mt-1.5 divide-y divide-white/[0.06]">
-                    <li className="flex items-center gap-3 py-2.5 text-[11px] leading-relaxed text-fuchsia-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><Gift size={14} className="text-amber-200" /></span> {tr('dailyChestLine')}</li>
-                    <li className="flex items-center gap-3 py-2.5 text-[11px] leading-relaxed text-fuchsia-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><Trophy size={14} className="text-amber-200" /></span> {tr('winOnlineLine')}</li>
-                    <li className="flex items-center gap-3 pt-2.5 text-[11px] leading-relaxed text-fuchsia-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><IconStarGold size={15} /></span> {tr('streakStarsLine')}</li>
+                    <li className="flex items-center gap-3 py-2.5 text-[11px] leading-relaxed text-teal-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><Gift size={14} className="text-amber-200" /></span> {tr('dailyChestLine')}</li>
+                    <li className="flex items-center gap-3 py-2.5 text-[11px] leading-relaxed text-teal-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><Trophy size={14} className="text-amber-200" /></span> {tr('winOnlineLine')}</li>
+                    <li className="flex items-center gap-3 pt-2.5 text-[11px] leading-relaxed text-teal-50/85"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl" style={{ background: 'rgba(246,196,83,0.15)', boxShadow: 'inset 0 0 0 1px rgba(246,196,83,0.22)' }}><IconStarGold size={15} /></span> {tr('streakStarsLine')}</li>
                   </ul>
                 </div>
               </div>
@@ -901,7 +901,7 @@ export default function MenuScreen() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="ls-font truncate text-sm text-white">{f.name}</p>
-                        <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-fuchsia-100/65">
+                        <p className="mt-0.5 flex items-center gap-1.5 text-[10.5px] text-teal-50/65">
                           <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: statusColor }} />
                           <span className="truncate">{statusText}</span>
                         </p>
@@ -931,7 +931,7 @@ export default function MenuScreen() {
                     <Users size={16} className="text-amber-200" />
                   </span>
                   <p className="ls-font text-[12px] text-amber-200">{tr('inviteTitle')}</p>
-                  <p className="text-[10px] leading-relaxed text-fuchsia-100/65">{tr('inviteNote')}</p>
+                  <p className="text-[10px] leading-relaxed text-teal-50/65">{tr('inviteNote')}</p>
                 </div>
               </div>
             )}
@@ -946,7 +946,7 @@ export default function MenuScreen() {
                       <button
                         onClick={() => fileRef.current?.click()}
                         className="absolute -bottom-1.5 -right-1.5 grid h-9 w-9 place-items-center rounded-full text-white"
-                        style={{ background: 'linear-gradient(180deg,#a05ce8,#5b1fa8)', border: '2px solid rgba(255,255,255,0.85)', boxShadow: '0 3px 8px rgba(10,2,30,0.5)' }}
+                        style={{ background: 'linear-gradient(180deg,#2dd4bf,#0f766e)', border: '2px solid rgba(255,255,255,0.85)', boxShadow: '0 3px 8px rgba(3,28,24,0.5)' }}
                         aria-label={tr('changePhoto')}
                         title={tr('changePhoto')}
                       >
@@ -971,11 +971,11 @@ export default function MenuScreen() {
                         </div>
                         <span className="ls-font shrink-0 text-[9px] text-amber-100/90">{Math.round(lvl.pct)}%</span>
                       </div>
-                      <p className="mt-1 text-[9.5px] text-fuchsia-100/60">{lvl.xpNow}/{lvl.xpNeed} XP · {tr('toLevel')} {lvl.level + 1}</p>
+                      <p className="mt-1 text-[9.5px] text-teal-50/60">{lvl.xpNow}/{lvl.xpNeed} XP · {tr('toLevel')} {lvl.level + 1}</p>
                       {hasPhoto && (
                         <button
                           onClick={() => { updateProfile({ avatar: AVATARS[0] }); sfx.click() }}
-                          className="ls-font mt-2 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[8.5px] text-fuchsia-100/80 ring-1 ring-white/15"
+                          className="ls-font mt-2 inline-flex items-center gap-1 rounded-full bg-black/30 px-2 py-0.5 text-[8.5px] text-teal-50/80 ring-1 ring-white/15"
                         >
                           <Trash2 size={9} /> {tr('removePhoto')}
                         </button>
@@ -993,11 +993,11 @@ export default function MenuScreen() {
                       { label: tr('losses'), value: profile.losses, tone: 'text-rose-300' },
                       { label: tr('winRate'), value: `${winRate}%`, tone: 'text-amber-200' },
                       { label: tr('bestStreak'), value: bestStreak, tone: 'text-orange-300' },
-                      { label: tr('level'), value: lvl.level, tone: 'text-violet-300' },
+                      { label: tr('level'), value: lvl.level, tone: 'text-teal-300' },
                     ] as Array<{ label: string; value: React.ReactNode; tone: string }>).map((s) => (
                       <div key={s.label} className="ls-panel rounded-xl py-2.5" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.07)' }}>
                         <p className={`ls-font text-lg leading-tight ${s.tone}`}>{s.value}</p>
-                        <p className="mt-0.5 text-[8px] uppercase tracking-wide text-fuchsia-100/50">{s.label}</p>
+                        <p className="mt-0.5 text-[8px] uppercase tracking-wide text-teal-50/50">{s.label}</p>
                       </div>
                     ))}
                   </div>
@@ -1051,7 +1051,7 @@ export default function MenuScreen() {
                               <div className="h-full rounded-full transition-[width] duration-300" style={{ width: `${Math.min(100, (val / a.goal) * 100)}%`, background: 'linear-gradient(90deg,#34d399,#f6c453)' }} />
                             </div>
                           </div>
-                          <span className="text-[8.5px] text-fuchsia-100/50">{Math.min(val, a.goal).toLocaleString()}/{a.goal.toLocaleString()}</span>
+                          <span className="text-[8.5px] text-teal-50/50">{Math.min(val, a.goal).toLocaleString()}/{a.goal.toLocaleString()}</span>
                         </div>
                       )
                     })}
@@ -1105,7 +1105,7 @@ export default function MenuScreen() {
                       return (
                         <div key={i} className="flex flex-col items-center gap-1">
                           <span
-                            className={`ls-font grid h-10 w-full place-items-center rounded-xl text-[10px] ${reached ? 'text-amber-100' : 'text-fuchsia-100/40'}`}
+                            className={`ls-font grid h-10 w-full place-items-center rounded-xl text-[10px] ${reached ? 'text-amber-100' : 'text-teal-50/40'}`}
                             style={{
                               background: reached ? 'linear-gradient(180deg,#a94b12,#7c1f6e)' : 'rgba(0,0,0,0.28)',
                               boxShadow: isToday
@@ -1115,14 +1115,14 @@ export default function MenuScreen() {
                           >
                             {r >= 1000 ? `${r / 1000}k` : r}
                           </span>
-                          <span className={`text-[7.5px] uppercase ${isToday ? 'ls-font font-bold text-amber-300' : 'text-fuchsia-100/50'}`}>
+                          <span className={`text-[7.5px] uppercase ${isToday ? 'ls-font font-bold text-amber-300' : 'text-teal-50/50'}`}>
                             {isToday ? tr('today') : `D${i + 1}`}
                           </span>
                         </div>
                       )
                     })}
                   </div>
-                  <p className="mt-2.5 text-[10px] leading-relaxed text-fuchsia-100/60">{tr('chestNote')}</p>
+                  <p className="mt-2.5 text-[10px] leading-relaxed text-teal-50/60">{tr('chestNote')}</p>
                 </div>
               </div>
             )}
@@ -1198,13 +1198,13 @@ export default function MenuScreen() {
                           <span className={`ls-font min-w-0 flex-1 truncate text-xs ${isYou ? 'text-amber-200' : 'text-white'}`}>
                             {r.name}{isYou ? ` ${tr('you')}` : ''}
                           </span>
-                          <span className="flex items-center gap-1 text-[10px] text-fuchsia-100/60"><Trophy size={11} className="text-amber-300" /> {r.trophies}</span>
+                          <span className="flex items-center gap-1 text-[10px] text-teal-50/60"><Trophy size={11} className="text-amber-300" /> {r.trophies}</span>
                           <span className="ls-font w-14 text-right text-[11px] text-amber-100">{r.wins} {tr('winsShort')}</span>
                         </div>
                       )
                     })}
                   </div>
-                  <p className="text-[10px] leading-relaxed text-fuchsia-100/50">{tr('winsFromAll')}</p>
+                  <p className="text-[10px] leading-relaxed text-teal-50/50">{tr('winsFromAll')}</p>
                 </div>
               )
             })()}
@@ -1246,7 +1246,7 @@ export default function MenuScreen() {
                   </motion.button>
                   <div className="min-w-0 flex-1">
                     <h3 className="ls-font truncate text-lg leading-tight text-white">{meta.title}</h3>
-                    <p className="mt-0.5 truncate text-[10px] text-fuchsia-100/60">{meta.sub}</p>
+                    <p className="mt-0.5 truncate text-[10px] text-teal-50/60">{meta.sub}</p>
                   </div>
                   <div className="h-12 w-12 shrink-0">{meta.art}</div>
                 </div>
@@ -1275,7 +1275,7 @@ export default function MenuScreen() {
                         </>
                       )}
                     </motion.button>
-                    <p className="mt-2 text-center text-[10px] text-fuchsia-100/55">{tr('potNote')}</p>
+                    <p className="mt-2 text-center text-[10px] text-teal-50/55">{tr('potNote')}</p>
 
                     {!canPlay && (
                       <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-950/50 px-3 py-2">
@@ -1321,7 +1321,7 @@ export default function MenuScreen() {
                         value={joinCode}
                         onChange={(e) => setJoinCode(e.target.value.toUpperCase().slice(0, 6))}
                         placeholder={tr('roomCode')}
-                        className="ls-glass-input min-w-0 flex-1 rounded-xl px-3 py-2.5 text-center text-sm font-black tracking-[0.25em] text-white placeholder:tracking-normal placeholder:text-fuchsia-100/40"
+                        className="ls-glass-input min-w-0 flex-1 rounded-xl px-3 py-2.5 text-center text-sm font-black tracking-[0.25em] text-white placeholder:tracking-normal placeholder:text-teal-50/40"
                         aria-label="Room code"
                       />
                       <button

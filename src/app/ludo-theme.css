@@ -1,12 +1,14 @@
 /* ============================================================
    LUDO ROYALE — premium gaming design system
-   Deep navy → purple gradients, glass panels, gold accents,
-   rich player colors. Typography: Lilita One display.
+   Midnight jade: deep charcoal-teal gradients, glass panels,
+   gold accents, rich player colors. Typography: Lilita One.
+   (no purple anywhere — dark teal/emerald base so the four
+   player colors pop on every screen)
    ============================================================ */
 
 body {
-  background: #070a18;
-  color: #e7e9f4;
+  background: #071210;
+  color: #e9f4f0;
   overscroll-behavior: none;
 }
 
@@ -14,12 +16,12 @@ body {
 
 .ls-bg-lobby {
   background:
-    radial-gradient(120% 55% at 50% -12%, rgba(255, 214, 240, 0.18) 0%, transparent 55%),
-    radial-gradient(80% 45% at 8% 30%, rgba(255, 122, 0, 0.09) 0%, transparent 60%),
-    radial-gradient(70% 40% at 92% 78%, rgba(255, 64, 129, 0.11) 0%, transparent 65%),
-    radial-gradient(95% 55% at 50% 108%, rgba(8, 2, 24, 0.55) 0%, transparent 72%),
+    radial-gradient(120% 55% at 50% -12%, rgba(255, 226, 178, 0.16) 0%, transparent 55%),
+    radial-gradient(80% 45% at 8% 30%, rgba(16, 185, 129, 0.10) 0%, transparent 60%),
+    radial-gradient(70% 40% at 92% 78%, rgba(246, 196, 83, 0.09) 0%, transparent 65%),
+    radial-gradient(95% 55% at 50% 108%, rgba(1, 10, 8, 0.62) 0%, transparent 72%),
     repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.03) 0 3px, transparent 3px 30px),
-    linear-gradient(180deg, #b23588 0%, #93297f 30%, #6e2379 62%, #3c1559 88%, #250f45 100%);
+    linear-gradient(180deg, #0e443c 0%, #0b3831 30%, #092b26 62%, #061d1a 88%, #04110e 100%);
 }
 
 /* gloss sweep for premium tiles — transform-only (composited, cheap) */
@@ -74,7 +76,7 @@ body {
   50% { transform: translateY(-7px) rotate(1.4deg); }
 }
 .ls-hero-halo {
-  background: radial-gradient(closest-side, rgba(255,255,255,0.17) 0%, rgba(255,150,228,0.10) 56%, transparent 76%);
+  background: radial-gradient(closest-side, rgba(255,255,255,0.17) 0%, rgba(255,214,150,0.10) 56%, transparent 76%);
 }
 .ls-hero-word {
   /* min() keeps the wordmark inside short desktop windows (no overlap) */
@@ -82,7 +84,7 @@ body {
   line-height: 0.95;
   letter-spacing: 0.02em;
   color: #fff;
-  text-shadow: 0 3px 0 rgba(84,16,80,0.55), 0 10px 24px rgba(40,6,64,0.5);
+  text-shadow: 0 3px 0 rgba(4,40,34,0.6), 0 10px 24px rgba(2,22,18,0.55);
 }
 .ls-hero-star {
   font-size: clamp(11px, min(3.4vw, 2.3vh), 15px);
@@ -90,7 +92,7 @@ body {
   letter-spacing: 0.5em;
   margin-right: -0.5em;
   color: rgba(255,240,214,0.92);
-  text-shadow: 0 2px 0 rgba(84,16,80,0.5);
+  text-shadow: 0 2px 0 rgba(4,40,34,0.55);
 }
 
 .ls-float-a { animation: ls-float-a 6.4s ease-in-out infinite; will-change: transform; }
@@ -124,9 +126,9 @@ body {
 }
 
 .ls-lobby-chip {
-  background: linear-gradient(180deg, rgba(58, 12, 88, 0.88), rgba(38, 7, 60, 0.92));
+  background: linear-gradient(180deg, rgba(9, 44, 39, 0.88), rgba(5, 29, 26, 0.92));
   border: 1.5px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 3px 8px rgba(40, 5, 60, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  box-shadow: 0 3px 8px rgba(2, 20, 17, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .ls-tile-gold {
@@ -134,30 +136,30 @@ body {
   border: 2.5px solid rgba(255, 244, 214, 0.95);
   box-shadow:
     0 6px 0 #a05f08,
-    0 14px 26px rgba(90, 30, 80, 0.45),
+    0 14px 26px rgba(3, 34, 28, 0.5),
     inset 0 2px 0 rgba(255, 255, 255, 0.55);
   transition: transform 70ms ease, box-shadow 70ms ease, filter 0.15s ease;
 }
 .ls-tile-gold:hover { filter: brightness(1.05); }
 .ls-tile-gold:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #a05f08, 0 8px 16px rgba(90, 30, 80, 0.4);
+  box-shadow: 0 2px 0 #a05f08, 0 8px 16px rgba(3, 34, 28, 0.45);
   filter: brightness(0.97);
 }
 
-.ls-tile-purple {
-  background: linear-gradient(180deg, #a05ce8 0%, #7c2fd4 55%, #5b1fa8 100%);
-  border: 2.5px solid rgba(216, 180, 254, 0.8);
+.ls-tile-rose {
+  background: linear-gradient(180deg, #ef6f9f 0%, #d64778 55%, #b02a5c 100%);
+  border: 2.5px solid rgba(251, 207, 232, 0.8);
   box-shadow:
-    0 6px 0 #3b1580,
-    0 14px 26px rgba(40, 8, 70, 0.5),
+    0 6px 0 #7c1740,
+    0 14px 26px rgba(70, 8, 34, 0.45),
     inset 0 2px 0 rgba(255, 255, 255, 0.35);
   transition: transform 70ms ease, box-shadow 70ms ease, filter 0.15s ease;
 }
-.ls-tile-purple:hover { filter: brightness(1.05); }
-.ls-tile-purple:active {
+.ls-tile-rose:hover { filter: brightness(1.05); }
+.ls-tile-rose:active {
   transform: translateY(3px);
-  box-shadow: 0 2px 0 #3b1580, 0 8px 16px rgba(40, 8, 70, 0.45);
+  box-shadow: 0 2px 0 #7c1740, 0 8px 16px rgba(70, 8, 34, 0.4);
   filter: brightness(0.97);
 }
 
@@ -196,17 +198,17 @@ body {
 .ls-table-tile {
   background: linear-gradient(180deg, rgba(255, 253, 245, 0.16), rgba(255, 253, 245, 0.06));
   border: 2px solid rgba(255, 224, 138, 0.55);
-  box-shadow: 0 4px 10px rgba(60, 10, 60, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 10px rgba(2, 20, 17, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* ---------- bottom navigation — floating rounded bar, line icons, amber active pill ---------- */
 
 .ls-nav-v2 {
-  background: linear-gradient(180deg, rgba(24, 9, 46, 0.94), rgba(14, 5, 30, 0.96));
+  background: linear-gradient(180deg, rgba(10, 33, 29, 0.94), rgba(6, 22, 20, 0.96));
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 26px;
   box-shadow:
-    0 16px 34px rgba(6, 1, 18, 0.55),
+    0 16px 34px rgba(1, 9, 8, 0.6),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 .ls-nav-pill {
@@ -245,9 +247,9 @@ body {
 }
 
 .ls-sheet {
-  background: linear-gradient(165deg, rgba(56, 14, 88, 0.985), rgba(34, 8, 58, 0.99));
-  border: 1.5px solid rgba(216, 180, 254, 0.28);
-  box-shadow: 0 -12px 34px rgba(10, 2, 20, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(165deg, rgba(9, 38, 34, 0.985), rgba(5, 24, 22, 0.99));
+  border: 1.5px solid rgba(94, 234, 212, 0.24);
+  box-shadow: 0 -12px 34px rgba(1, 9, 8, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .ls-font {
@@ -258,10 +260,10 @@ body {
 
 .ls-bg {
   background:
-    radial-gradient(90% 60% at 50% -10%, rgba(124, 58, 237, 0.20) 0%, transparent 60%),
-    radial-gradient(70% 50% at 85% 110%, rgba(42, 142, 224, 0.12) 0%, transparent 60%),
-    radial-gradient(60% 45% at 10% 100%, rgba(229, 69, 60, 0.10) 0%, transparent 60%),
-    linear-gradient(180deg, #0b0f26 0%, #0a0c20 45%, #0d0a24 100%);
+    radial-gradient(90% 60% at 50% -10%, rgba(20, 184, 166, 0.16) 0%, transparent 60%),
+    radial-gradient(70% 50% at 85% 110%, rgba(246, 196, 83, 0.10) 0%, transparent 60%),
+    radial-gradient(60% 45% at 10% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, #0a1a18 0%, #081412 45%, #0a1c18 100%);
 }
 
 .ls-starfield {
@@ -285,30 +287,30 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 5;
-  background: radial-gradient(120% 120% at 50% 45%, transparent 55%, rgba(2, 4, 12, 0.55) 100%);
+  background: radial-gradient(120% 120% at 50% 45%, transparent 55%, rgba(1, 8, 7, 0.55) 100%);
 }
 
 /* ---------- glass panels ---------- */
 
 .ls-panel {
-  background: linear-gradient(165deg, rgba(30, 35, 74, 0.9), rgba(16, 18, 44, 0.93));
-  border: 1.5px solid rgba(148, 163, 255, 0.18);
+  background: linear-gradient(165deg, rgba(13, 34, 30, 0.9), rgba(7, 21, 19, 0.93));
+  border: 1.5px solid rgba(148, 226, 213, 0.18);
   box-shadow:
-    0 10px 30px rgba(2, 4, 16, 0.5),
+    0 10px 30px rgba(1, 8, 7, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .ls-panel-gold {
   border-color: rgba(246, 196, 83, 0.45);
   box-shadow:
-    0 10px 30px rgba(2, 4, 16, 0.5),
+    0 10px 30px rgba(1, 8, 7, 0.5),
     0 0 0 1px rgba(246, 196, 83, 0.12),
     inset 0 1px 0 rgba(255, 236, 190, 0.14);
 }
 
 .ls-chip {
-  background: rgba(10, 13, 34, 0.72);
-  border: 1.5px solid rgba(148, 163, 255, 0.2);
+  background: rgba(6, 20, 18, 0.72);
+  border: 1.5px solid rgba(148, 226, 213, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -316,19 +318,19 @@ body {
 
 .ls-btn {
   position: relative;
-  background: linear-gradient(180deg, #8b5cf6 0%, #7237e8 55%, #5b21b6 100%);
-  border: 2.5px solid rgba(196, 181, 253, 0.75);
+  background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
+  border: 2.5px solid rgba(153, 246, 228, 0.75);
   box-shadow:
-    0 5px 0 #3b1580,
-    0 12px 22px rgba(60, 20, 140, 0.35),
+    0 5px 0 #0b4f48,
+    0 12px 22px rgba(8, 70, 62, 0.4),
     inset 0 2px 0 rgba(255, 255, 255, 0.35);
-  text-shadow: 0 2px 0 rgba(40, 10, 90, 0.55);
+  text-shadow: 0 2px 0 rgba(6, 56, 50, 0.6);
   transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
 }
 .ls-btn:hover { filter: brightness(1.09); }
 .ls-btn:active {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 #3b1580, 0 4px 8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 #0b4f48, 0 4px 8px rgba(0, 0, 0, 0.35);
 }
 .ls-btn:disabled {
   filter: grayscale(0.45) brightness(0.65);
@@ -369,41 +371,41 @@ body {
 }
 
 .ls-btn-ghost {
-  background: rgba(148, 163, 255, 0.08);
-  border: 1.5px solid rgba(148, 163, 255, 0.22);
+  background: rgba(148, 226, 213, 0.08);
+  border: 1.5px solid rgba(148, 226, 213, 0.22);
   box-shadow: none;
   text-shadow: none;
 }
-.ls-btn-ghost:hover { background: rgba(148, 163, 255, 0.14); }
+.ls-btn-ghost:hover { background: rgba(148, 226, 213, 0.14); }
 
 /* small inset chip (stakes, options) */
 .ls-option {
-  background: rgba(12, 15, 38, 0.8);
-  border: 2px solid rgba(148, 163, 255, 0.22);
-  box-shadow: 0 2px 0 rgba(2, 4, 16, 0.5);
+  background: rgba(7, 21, 19, 0.8);
+  border: 2px solid rgba(148, 226, 213, 0.22);
+  box-shadow: 0 2px 0 rgba(1, 8, 7, 0.5);
   transition: transform 70ms ease, border-color 0.15s ease, background 0.15s ease, box-shadow 70ms ease;
 }
-.ls-option:hover { border-color: rgba(196, 181, 253, 0.5); }
+.ls-option:hover { border-color: rgba(153, 246, 228, 0.5); }
 .ls-option:active:not(:disabled) {
   transform: translateY(1.5px) scale(0.98);
-  box-shadow: 0 0 0 rgba(2, 4, 16, 0.5);
+  box-shadow: 0 0 0 rgba(1, 8, 7, 0.5);
   filter: brightness(0.94);
 }
 .ls-option[data-active="true"] {
-  background: linear-gradient(180deg, #8b5cf6, #6d28d9);
-  border-color: #ddd6fe;
-  box-shadow: 0 3px 0 #4c1d95, 0 8px 14px rgba(80, 30, 160, 0.4);
+  background: linear-gradient(180deg, #14b8a6, #0f766e);
+  border-color: #99f6e4;
+  box-shadow: 0 3px 0 #0b4f48, 0 8px 14px rgba(13, 148, 136, 0.4);
 }
 
 /* ---------- logo ---------- */
 
 .ls-logo-ludo {
-  color: #f4f6ff;
-  -webkit-text-stroke: 2.5px #241056;
+  color: #f4fff9;
+  -webkit-text-stroke: 2.5px #0b3733;
   text-shadow:
-    0 2px 0 #241056,
-    0 4px 0 #1a0b3e,
-    0 9px 22px rgba(124, 58, 237, 0.45);
+    0 2px 0 #0b3733,
+    0 4px 0 #062b27,
+    0 9px 22px rgba(20, 184, 166, 0.35);
   letter-spacing: 0.03em;
 }
 .ls-logo-star {
@@ -416,7 +418,7 @@ body {
 }
 
 .ls-name-shadow {
-  text-shadow: 0 1.5px 0 rgba(2, 4, 16, 0.7);
+  text-shadow: 0 1.5px 0 rgba(1, 8, 7, 0.7);
 }
 
 /* ---------- felt table (game screen) — Ludo Star blue table ---------- */
@@ -427,20 +429,20 @@ body {
     radial-gradient(130% 110% at 50% 42%, #14295c 0%, #0e1d45 45%, #081230 78%, #050a1e 100%);
 }
 
-/* ---------- palace hall (game screen) — Ludo Star purple table ---------- */
+/* ---------- palace hall (game screen) — royal emerald table ---------- */
 
 .ls-palace {
   background:
-    radial-gradient(90% 60% at 50% -8%, rgba(233, 213, 255, 0.20) 0%, transparent 62%),
+    radial-gradient(90% 60% at 50% -8%, rgba(236, 255, 247, 0.18) 0%, transparent 62%),
     radial-gradient(55% 38% at 16% 12%, rgba(255, 193, 94, 0.10) 0%, transparent 60%),
-    radial-gradient(70% 50% at 88% 100%, rgba(168, 85, 247, 0.22) 0%, transparent 60%),
-    radial-gradient(60% 45% at 8% 96%, rgba(126, 34, 206, 0.24) 0%, transparent 60%),
+    radial-gradient(70% 50% at 88% 100%, rgba(16, 185, 129, 0.20) 0%, transparent 60%),
+    radial-gradient(60% 45% at 8% 96%, rgba(5, 150, 105, 0.22) 0%, transparent 60%),
     repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 14px, transparent 14px 28px),
-    /* translucent purple tint over the velvet photo so UI text stays readable */
-    linear-gradient(180deg, rgba(74, 18, 88, 0.60) 0%, rgba(61, 14, 78, 0.56) 42%, rgba(43, 10, 58, 0.64) 78%, rgba(29, 6, 41, 0.76) 100%),
+    /* translucent emerald tint over the velvet photo so UI text stays readable */
+    linear-gradient(180deg, rgba(10, 66, 52, 0.62) 0%, rgba(7, 54, 42, 0.58) 42%, rgba(4, 38, 30, 0.66) 78%, rgba(2, 26, 20, 0.78) 100%),
     url('./palace-bg.jpg') center / cover no-repeat,
     /* fallback gradient while the photo loads */
-    linear-gradient(180deg, #4a1258 0%, #3d0e4e 42%, #2b0a3a 78%, #1d0629 100%);
+    linear-gradient(180deg, #0a4234 0%, #07362a 42%, #04261d 78%, #021a14 100%);
 }
 
 /* ---------- board frame: traveling gold light across the rim ---------- */
@@ -466,13 +468,13 @@ body {
 }
 
 .ls-hud-btn {
-  background: linear-gradient(180deg, #9d6bf5 0%, #7c3aed 55%, #5b21b6 100%);
-  border: 2px solid rgba(221, 202, 255, 0.75);
+  background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
+  border: 2px solid rgba(153, 246, 228, 0.75);
   box-shadow:
-    0 4px 0 #3b1580,
-    0 8px 16px rgba(30, 8, 70, 0.45),
+    0 4px 0 #0b4f48,
+    0 8px 16px rgba(6, 50, 44, 0.45),
     inset 0 2px 0 rgba(255, 255, 255, 0.35);
-  text-shadow: 0 1.5px 0 rgba(40, 10, 90, 0.55);
+  text-shadow: 0 1.5px 0 rgba(6, 56, 50, 0.6);
   transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
 }
 .ls-hud-btn:hover {
@@ -480,17 +482,17 @@ body {
 }
 .ls-hud-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #3b1580, 0 3px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 #0b4f48, 0 3px 6px rgba(0, 0, 0, 0.35);
 }
 
 .ls-bottom-btn {
-  background: linear-gradient(180deg, #9d6bf5 0%, #7c3aed 55%, #5b21b6 100%);
-  border: 2px solid rgba(221, 202, 255, 0.8);
+  background: linear-gradient(180deg, #2dd4bf 0%, #14b8a6 55%, #0d9488 100%);
+  border: 2px solid rgba(153, 246, 228, 0.8);
   box-shadow:
-    0 4px 0 #3b1580,
-    0 9px 18px rgba(30, 8, 70, 0.45),
+    0 4px 0 #0b4f48,
+    0 9px 18px rgba(6, 50, 44, 0.45),
     inset 0 2px 0 rgba(255, 255, 255, 0.35);
-  text-shadow: 0 2px 0 rgba(40, 10, 90, 0.55);
+  text-shadow: 0 2px 0 rgba(6, 56, 50, 0.6);
   transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
 }
 .ls-bottom-btn:hover {
@@ -498,7 +500,7 @@ body {
 }
 .ls-bottom-btn:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #3b1580, 0 3px 6px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 #0b4f48, 0 3px 6px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- scrollbar ---------- */
@@ -506,7 +508,7 @@ body {
 .ls-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
 .ls-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.04); border-radius: 8px; }
 .ls-scroll::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8b5cf6, #5b21b6);
+  background: linear-gradient(180deg, #14b8a6, #0f766e);
   border-radius: 8px;
 }
 
@@ -672,14 +674,14 @@ body {
 /* ---------- misc ---------- */
 
 .ls-glass-input {
-  background: rgba(10, 13, 34, 0.72);
-  border: 1.5px solid rgba(148, 163, 255, 0.25);
+  background: rgba(6, 20, 18, 0.72);
+  border: 1.5px solid rgba(148, 226, 213, 0.25);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .ls-glass-input:focus {
   outline: none;
-  border-color: #a78bfa;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.28);
 }
 
 .ls-safe-bottom {

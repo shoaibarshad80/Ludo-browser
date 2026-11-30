@@ -20,10 +20,10 @@ export default function BootScreen() {
     <div className="ls-bg-lobby fixed inset-0 grid place-items-center">
       <div className="flex flex-col items-center gap-3 px-6 text-center">
         <LudoLogo />
-        <Loader2 className="h-6 w-6 animate-spin text-fuchsia-200" />
+        <Loader2 className="h-6 w-6 animate-spin text-teal-200" />
         {slow && (
           <>
-            <p className="ls-font text-[12px] leading-snug text-fuchsia-100/85">
+            <p className="ls-font text-[12px] leading-snug text-teal-50/85">
               Still loading… check your connection
             </p>
             <button

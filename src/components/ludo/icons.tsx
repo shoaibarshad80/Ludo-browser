@@ -106,10 +106,10 @@ export function NavHome({ size = 24, className }: IconProps) {
   )
 }
 
-/** Collections — card grid on violet plate with a gold star card. */
+/** Collections — card grid on gold plate with a gold star card. */
 export function NavCollections({ size = 22, className }: IconProps) {
   return (
-    <Plate id="pi-col" from="#b683f2" via="#8d4be0" to="#6423bd" size={size} className={className}>
+    <Plate id="pi-col" from="#f2c06f" via="#e8a02c" to="#c07a0a" size={size} className={className}>
       <defs>
         <linearGradient id="pi-col-gold" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffe08a" />
@@ -170,10 +170,10 @@ export function RailTrophy({ size = 24, className }: IconProps) {
   )
 }
 
-/** Clubs — group of players on purple plate. */
+/** Clubs — group of players on raspberry plate. */
 export function RailClubs({ size = 24, className }: IconProps) {
   return (
-    <Plate id="pi-club" from="#a86cf0" via="#8130dd" to="#5b1fa8" size={size} className={className}>
+    <Plate id="pi-club" from="#f27fae" via="#d64778" to="#b02a5c" size={size} className={className}>
       <g fill="#fff" opacity="0.88">
         <circle cx="13.6" cy="20.2" r="3.6" />
         <path d="M7.6 32.2v-1c0-3.6 2.6-5.8 6-5.8 1 0 1.9.2 2.7.5a8.8 8.8 0 0 0-2.2 5.6v.7z" />

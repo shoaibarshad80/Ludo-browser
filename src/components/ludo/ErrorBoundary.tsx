@@ -31,7 +31,7 @@ export default class ErrorBoundary extends Component<Props, State> {
       <main className="ls-bg grid h-[100dvh] place-items-center overflow-hidden px-6 text-center text-indigo-50">
         <div className="flex flex-col items-center gap-3">
           <LudoLogo />
-          <p className="ls-font text-sm text-fuchsia-100/85">Something went wrong</p>
+          <p className="ls-font text-sm text-teal-50/85">Something went wrong</p>
           <button
             onClick={() => { try { location.reload() } catch { /* ignore */ } }}
             className="ls-font min-h-[44px] rounded-full px-7 text-[13px] font-semibold tracking-wide text-[#3A1D00]"

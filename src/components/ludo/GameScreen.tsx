@@ -3,7 +3,7 @@
 // ============================================================
 // GameScreen — Ludo Star table layout (same-to-same with the
 // reference screenshot, premium edition):
-//  · purple palace backdrop with soft pattern
+//  · emerald palace backdrop with soft pattern
 //  · top HUD: menu · friends · trophy · sound + gold coins pill
 //  · four corner player plates — YOUR plate always sits bottom-left
 //    (Ludo Star seating), the others fill the corners clockwise; die
@@ -416,7 +416,7 @@ export default function GameScreen() {
           <div
             className="flex items-center gap-1.5 rounded-full py-1 pl-2 pr-1"
             style={{
-              background: 'linear-gradient(180deg, rgba(52,18,74,0.92), rgba(30,8,50,0.92))',
+              background: 'linear-gradient(180deg, rgba(9,42,37,0.92), rgba(5,26,23,0.94))',
               border: '1.5px solid rgba(246,196,83,0.55)',
               boxShadow: 'inset 0 1px 0 rgba(255,236,190,0.22), 0 4px 10px rgba(10,2,20,0.45)',
             }}
@@ -470,7 +470,7 @@ export default function GameScreen() {
             <div
               className="flex items-center gap-1.5 rounded-full px-3.5 py-0.5"
               style={{
-                background: 'linear-gradient(180deg, rgba(40,12,62,0.9), rgba(24,6,40,0.9))',
+                background: 'linear-gradient(180deg, rgba(8,36,32,0.92), rgba(4,22,19,0.94))',
                 border: `1.5px solid rgba(246,196,83,0.45)`,
                 boxShadow: `0 4px 10px rgba(10,2,20,0.45), 0 0 14px ${COLOR_HEX[turnColor]?.glow ?? 'transparent'}55, inset 0 1px 0 rgba(255,236,190,0.16)`,
               }}
@@ -492,7 +492,7 @@ export default function GameScreen() {
           <ChatButton onOpenChat={() => setChatOpen(!chatOpen)} unread={unread} />
           </div>
           {game.mode === 'master' && game.dice.length > 1 && (
-            <div className="text-center text-[10px] text-fuchsia-200/50">Master: use both dice · tap a die to switch</div>
+            <div className="text-center text-[10px] text-teal-200/50">Master: use both dice · tap a die to switch</div>
           )}
         </div>
       </div>

@@ -32,7 +32,7 @@ export function EmoteButton({ onEmote }: { onEmote: (emoji: string) => void }) {
                     setOpen(false)
                   }}
                   className="grid h-9 w-9 place-items-center rounded-xl text-xl transition hover:scale-110"
-                  style={{ background: 'rgba(148,163,255,0.08)' }}
+                  style={{ background: 'rgba(148,226,213,0.08)' }}
                   aria-label={`Send emote ${e}`}
                 >
                   {e}
@@ -79,7 +79,7 @@ export function ChatButton({ onOpenChat, unread }: { onOpenChat: () => void; unr
       className="ls-bottom-btn relative grid h-10 w-10 place-items-center rounded-full"
       aria-label="Open chat"
     >
-      <MessageCircle size={17} className="text-violet-200" />
+      <MessageCircle size={17} className="text-teal-200" />
       {unread > 0 && (
         <span
           className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[10px] font-bold text-white"
