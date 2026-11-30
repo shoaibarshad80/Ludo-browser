@@ -1,0 +1,39 @@
+{
+  "name": "Ludo Royale — Premium Multiplayer Ludo",
+  "short_name": "Ludo Royale",
+  "description": "Premium Ludo with bets, emotes and online rooms — play vs Computer, Pass & Play offline, or Online.",
+  "id": "/Ludo-browser/",
+  "start_url": "/Ludo-browser/",
+  "scope": "/Ludo-browser/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070a18",
+  "theme_color": "#070a18",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/Ludo-browser/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Ludo-browser/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Ludo-browser/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/Ludo-browser/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
