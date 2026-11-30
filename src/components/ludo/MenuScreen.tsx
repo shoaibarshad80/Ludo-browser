@@ -38,7 +38,7 @@ import { useLudo, DAILY_REWARDS } from '@/stores/ludoStore'
 import { AVATARS, FREE_REFILL, STAKES } from '@/lib/ludo/constants'
 import { ACHIEVEMENTS, BOT_FRIENDS, LEADERBOARD_SEED, levelFromWins, rankTitle } from '@/lib/ludo/social'
 import { LANGS, t, type Lang } from '@/lib/ludo/i18n'
-import { sfx } from '@/lib/ludo/sounds'
+import { sfx, haptic } from '@/lib/ludo/sounds'
 import { AvatarRing, CoinIcon, GemIcon, LudoLogo, ModeIllustration } from '@/components/ludo/ui'
 import type { GameMode } from '@/lib/ludo/types'
 
@@ -198,7 +198,7 @@ function SideRailButton({
   return (
     <motion.button
       whileTap={{ scale: 0.9 }}
-      onClick={() => { onClick(); sfx.click() }}
+      onClick={() => { onClick(); sfx.click(); haptic(8) }}
       className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-white"
       style={{
         background: tn.bg,
@@ -274,7 +274,7 @@ function LobbyPage({
           <div className="flex items-center gap-3">
             <motion.button
               whileTap={{ scale: 0.9 }}
-              onClick={() => { onClose(); sfx.click() }}
+              onClick={() => { onClose(); sfx.click(); haptic(8) }}
               className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-white"
               style={{
                 background: 'linear-gradient(180deg,#ff9d3c,#e8720c)',
@@ -297,7 +297,21 @@ function LobbyPage({
           />
         </header>
         {/* page body — scrollable, safe-area aware bottom */}
-        <div className="ls-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),44px)] pt-3.5">{children}</div>
+        <div className="ls-scroll min-h-0 flex-1 overflow-y-auto px-4 pb-[max(env(safe-area-inset-bottom),44px)] pt-3.5">
+          {children}
+          {/* brand footer — closes short pages gracefully instead of dead gradient */}
+          <footer className="mt-9 flex items-center justify-center gap-2 pb-1 opacity-45" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <rect x="2" y="2" width="20" height="20" rx="5.5" fill="#f6c453" />
+              <circle cx="8" cy="8" r="2" fill="#4a2c00" />
+              <circle cx="16" cy="8" r="2" fill="#4a2c00" />
+              <circle cx="12" cy="12" r="2" fill="#4a2c00" />
+              <circle cx="8" cy="16" r="2" fill="#4a2c00" />
+              <circle cx="16" cy="16" r="2" fill="#4a2c00" />
+            </svg>
+            <span className="ls-font text-[10px] tracking-[0.34em] text-white/85">LUDO ROYALE</span>
+          </footer>
+        </div>
       </div>
     </motion.div>
   )
@@ -370,6 +384,7 @@ export default function MenuScreen() {
       players.push({ name: botNames[i], avatar: botAvatars[(i * 5) % botAvatars.length], isBot: true })
     }
     startLocalGame({ mode: gameMode, stake: useStake, players })
+    haptic(14)
     setSheet(null)
   }
 
@@ -384,6 +399,7 @@ export default function MenuScreen() {
       })),
     ]
     startLocalGame({ mode: gameMode, stake: useStake, players })
+    haptic(14)
     setSheet(null)
   }
 
@@ -471,7 +487,7 @@ export default function MenuScreen() {
           <CurrencyChip
             value={profile.coins.toLocaleString()}
             icon={<Coin3D size={28} />}
-            onClick={refillCoins}
+            onClick={() => { refillCoins(); haptic(12) }}
             label={`${tr('coins')} ${profile.coins.toLocaleString()} — ${tr('tapForRefill')}`}
           />
           <CurrencyChip
@@ -515,7 +531,7 @@ export default function MenuScreen() {
                     </div>
                     <div className="mx-2 my-2 border-t border-white/10" />
                     <button
-                      onClick={() => { toggleSound(); sfx.click() }}
+                      onClick={() => { toggleSound(); sfx.click(); haptic(8) }}
                       className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5">{soundOn ? <Volume2 size={15} className="text-amber-200" /> : <VolumeX size={15} className="text-fuchsia-100/50" />}{tr('sound')}</span>
@@ -524,7 +540,7 @@ export default function MenuScreen() {
                       </span>
                     </button>
                     <button
-                      onClick={() => { setSfxOn(!sfxOn); sfx.click() }}
+                      onClick={() => { setSfxOn(!sfxOn); sfx.click(); haptic(8) }}
                       className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5"><Zap size={15} className="text-amber-200" />{tr('soundEffects')}</span>
@@ -533,7 +549,7 @@ export default function MenuScreen() {
                       </span>
                     </button>
                     <button
-                      onClick={() => { setMusicOn(!musicOn); sfx.click() }}
+                      onClick={() => { setMusicOn(!musicOn); sfx.click(); haptic(8) }}
                       className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
                       <span className="flex items-center gap-2.5"><Music size={15} className="text-amber-200" />{tr('music')}</span>
@@ -669,7 +685,7 @@ export default function MenuScreen() {
           {/* first row — 2 PLAYER + PRIVATE TABLE */}
           <div className="grid h-[min(30vw,17vh,124px)] grid-cols-2 gap-3.5 [@media(min-height:700px)]:h-[min(36vw,17vh,140px)]">
             <button
-              onClick={() => { setSheet('table2'); setSheetMode('classic'); sfx.click() }}
+              onClick={() => { setSheet('table2'); setSheetMode('classic'); sfx.click(); haptic(10) }}
               className="ls-tile-gold ls-shine ls-rise relative flex h-full min-h-[88px] flex-col overflow-hidden rounded-2xl p-1.5"
               style={{ '--d': '60ms' } as React.CSSProperties}
               aria-label="Play 2 player"
@@ -684,7 +700,7 @@ export default function MenuScreen() {
             </button>
 
             <button
-              onClick={() => { setSheet('private'); sfx.click() }}
+              onClick={() => { setSheet('private'); sfx.click(); haptic(10) }}
               className="ls-tile-purple ls-shine ls-rise relative flex h-full min-h-[88px] flex-col overflow-hidden rounded-2xl p-1.5"
               style={{ '--d': '140ms' } as React.CSSProperties}
               aria-label="Open private table"
@@ -702,7 +718,7 @@ export default function MenuScreen() {
           {/* second row — 4 PLAYER (blue, same-to-same) + OFFLINE */}
           <div className="grid h-[min(30vw,17vh,124px)] grid-cols-2 gap-3.5 [@media(min-height:700px)]:h-[min(36vw,17vh,140px)]">
             <button
-              onClick={() => { setSheet('table4'); setSheetMode('classic'); sfx.click() }}
+              onClick={() => { setSheet('table4'); setSheetMode('classic'); sfx.click(); haptic(10) }}
               className="ls-tile-blue ls-shine ls-rise relative flex h-full min-h-[88px] flex-col overflow-hidden rounded-2xl p-1.5"
               style={{ '--d': '220ms' } as React.CSSProperties}
               aria-label="Play 4 player"
@@ -717,7 +733,7 @@ export default function MenuScreen() {
             </button>
 
             <button
-              onClick={() => { setSheet('offline'); setSheetMode('classic'); sfx.click() }}
+              onClick={() => { setSheet('offline'); setSheetMode('classic'); sfx.click(); haptic(10) }}
               className="ls-tile-green ls-shine ls-rise relative flex h-full min-h-[88px] flex-col overflow-hidden rounded-2xl p-1.5"
               style={{ '--d': '300ms' } as React.CSSProperties}
               aria-label="Play offline — bots or pass and play"
@@ -749,7 +765,7 @@ export default function MenuScreen() {
               return (
                 <button
                   key={item.id}
-                  onClick={() => { setTab(item.id); sfx.click() }}
+                  onClick={() => { setTab(item.id); sfx.click(); haptic(8) }}
                   className="ls-nav-item flex min-w-0 items-center justify-center"
                   aria-current={active ? 'page' : undefined}
                   aria-label={item.label}
@@ -836,7 +852,7 @@ export default function MenuScreen() {
                 {/* free coins — one big obvious action */}
                 <motion.button
                   whileTap={{ scale: 0.97 }}
-                  onClick={refillCoins}
+                  onClick={() => { refillCoins(); haptic(12) }}
                   className="ls-tile-gold flex w-full items-center gap-3.5 rounded-2xl p-4 text-left"
                 >
                   <CoinIcon size={44} animated />
@@ -1067,7 +1083,7 @@ export default function MenuScreen() {
                 {/* one obvious claim action — glows while unclaimed */}
                 <motion.button
                   whileTap={{ scale: 0.97 }}
-                  onClick={claimDaily}
+                  onClick={() => { claimDaily(); haptic([12, 40, 18]) }}
                   disabled={!dailyClaimable}
                   className={`ls-font flex w-full items-center justify-center gap-2 rounded-2xl py-[18px] text-lg text-white ${dailyClaimable ? 'ls-btn ls-btn-gold' : ''}`}
                   style={dailyClaimable ? { boxShadow: '0 6px 0 #93440a, 0 10px 26px rgba(246,196,83,0.35), inset 0 2px 0 rgba(255,255,255,0.45)' } : { background: 'rgba(255,255,255,0.08)', boxShadow: 'inset 0 0 0 1.5px rgba(255,255,255,0.15)', opacity: 0.75 }}
@@ -1264,7 +1280,7 @@ export default function MenuScreen() {
                     {!canPlay && (
                       <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-950/50 px-3 py-2">
                         <span className="text-[11px] text-rose-200">{tr('notEnoughCoins')}</span>
-                        <button onClick={refillCoins} className="ls-font ml-auto rounded-full px-3 py-1 text-[10px] text-[#4a2c00]" style={{ background: 'linear-gradient(180deg,#ffe08a,#e09b1a)' }}>
+                        <button onClick={() => { refillCoins(); haptic(12) }} className="ls-font ml-auto rounded-full px-3 py-1 text-[10px] text-[#4a2c00]" style={{ background: 'linear-gradient(180deg,#ffe08a,#e09b1a)' }}>
                           {tr('freeRefillBtn')}
                         </button>
                       </div>
@@ -1320,7 +1336,7 @@ export default function MenuScreen() {
                     {!canPlay && (
                       <div className="mt-2.5 flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-950/50 px-3 py-2">
                         <span className="text-[11px] text-rose-200">{tr('notEnoughCoins')}</span>
-                        <button onClick={refillCoins} className="ls-font ml-auto rounded-full px-3 py-1 text-[10px] text-[#4a2c00]" style={{ background: 'linear-gradient(180deg,#ffe08a,#e09b1a)' }}>
+                        <button onClick={() => { refillCoins(); haptic(12) }} className="ls-font ml-auto rounded-full px-3 py-1 text-[10px] text-[#4a2c00]" style={{ background: 'linear-gradient(180deg,#ffe08a,#e09b1a)' }}>
                           {tr('freeRefillBtn')}
                         </button>
                       </div>

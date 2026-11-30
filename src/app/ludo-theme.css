@@ -14,11 +14,12 @@ body {
 
 .ls-bg-lobby {
   background:
-    radial-gradient(120% 55% at 50% -12%, rgba(255, 214, 240, 0.22) 0%, transparent 55%),
-    radial-gradient(80% 45% at 8% 30%, rgba(255, 122, 0, 0.10) 0%, transparent 60%),
-    radial-gradient(70% 40% at 92% 78%, rgba(255, 64, 129, 0.12) 0%, transparent 65%),
+    radial-gradient(120% 55% at 50% -12%, rgba(255, 214, 240, 0.18) 0%, transparent 55%),
+    radial-gradient(80% 45% at 8% 30%, rgba(255, 122, 0, 0.09) 0%, transparent 60%),
+    radial-gradient(70% 40% at 92% 78%, rgba(255, 64, 129, 0.11) 0%, transparent 65%),
+    radial-gradient(95% 55% at 50% 108%, rgba(8, 2, 24, 0.55) 0%, transparent 72%),
     repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.03) 0 3px, transparent 3px 30px),
-    linear-gradient(180deg, #cf3f96 0%, #b23690 34%, #8f2a8c 66%, #621e75 100%);
+    linear-gradient(180deg, #b23588 0%, #93297f 30%, #6e2379 62%, #3c1559 88%, #250f45 100%);
 }
 
 /* gloss sweep for premium tiles — transform-only (composited, cheap) */
@@ -40,6 +41,26 @@ body {
   0%, 55% { transform: translateX(-170%) rotate(14deg); opacity: 0; }
   70% { opacity: 1; }
   92%, 100% { transform: translateX(330%) rotate(14deg); opacity: 0; }
+}
+
+/* ---------- HCI press feedback utilities ----------
+   Instant (<100ms) acknowledgment on press: the element dips and
+   dims while the finger is down, springs back on release. Pair with
+   haptic() ticks on the key actions (nav, tiles, claim, roll). */
+.ls-press {
+  transition: transform 70ms cubic-bezier(0.34, 1.56, 0.64, 1), filter 70ms ease;
+}
+.ls-press:active:not(:disabled) {
+  transform: scale(0.95);
+  filter: brightness(0.92) saturate(1.08);
+}
+/* soft variant for rows / wide list items (barely-there shrink, brighten instead) */
+.ls-press-soft {
+  transition: transform 70ms ease, filter 70ms ease, background 0.15s ease;
+}
+.ls-press-soft:active:not(:disabled) {
+  transform: scale(0.985);
+  filter: brightness(1.12);
 }
 
 /* ---------- lobby hero + entrance (all transform-only) ---------- */
@@ -115,8 +136,14 @@ body {
     0 6px 0 #a05f08,
     0 14px 26px rgba(90, 30, 80, 0.45),
     inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 0.15s ease;
 }
-.ls-tile-gold:active { box-shadow: 0 2px 0 #a05f08, 0 8px 16px rgba(90, 30, 80, 0.4); }
+.ls-tile-gold:hover { filter: brightness(1.05); }
+.ls-tile-gold:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #a05f08, 0 8px 16px rgba(90, 30, 80, 0.4);
+  filter: brightness(0.97);
+}
 
 .ls-tile-purple {
   background: linear-gradient(180deg, #a05ce8 0%, #7c2fd4 55%, #5b1fa8 100%);
@@ -125,8 +152,14 @@ body {
     0 6px 0 #3b1580,
     0 14px 26px rgba(40, 8, 70, 0.5),
     inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 0.15s ease;
 }
-.ls-tile-purple:active { box-shadow: 0 2px 0 #3b1580, 0 8px 16px rgba(40, 8, 70, 0.45); }
+.ls-tile-purple:hover { filter: brightness(1.05); }
+.ls-tile-purple:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #3b1580, 0 8px 16px rgba(40, 8, 70, 0.45);
+  filter: brightness(0.97);
+}
 
 .ls-tile-green {
   background: linear-gradient(180deg, #43c368 0%, #2f9e57 55%, #1f7d41 100%);
@@ -135,8 +168,14 @@ body {
     0 6px 0 #16632f,
     0 14px 26px rgba(8, 50, 30, 0.5),
     inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 0.15s ease;
 }
-.ls-tile-green:active { box-shadow: 0 2px 0 #16632f, 0 8px 16px rgba(8, 50, 30, 0.45); }
+.ls-tile-green:hover { filter: brightness(1.05); }
+.ls-tile-green:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #16632f, 0 8px 16px rgba(8, 50, 30, 0.45);
+  filter: brightness(0.97);
+}
 
 .ls-tile-blue {
   background: linear-gradient(180deg, #55a8f2 0%, #2f7fd9 55%, #1e5fb8 100%);
@@ -145,8 +184,14 @@ body {
     0 6px 0 #14417f,
     0 14px 26px rgba(10, 30, 70, 0.5),
     inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 70ms ease, box-shadow 70ms ease, filter 0.15s ease;
 }
-.ls-tile-blue:active { box-shadow: 0 2px 0 #14417f, 0 8px 16px rgba(10, 30, 70, 0.45); }
+.ls-tile-blue:hover { filter: brightness(1.05); }
+.ls-tile-blue:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #14417f, 0 8px 16px rgba(10, 30, 70, 0.45);
+  filter: brightness(0.97);
+}
 
 .ls-table-tile {
   background: linear-gradient(180deg, rgba(255, 253, 245, 0.16), rgba(255, 253, 245, 0.06));
@@ -336,9 +381,14 @@ body {
   background: rgba(12, 15, 38, 0.8);
   border: 2px solid rgba(148, 163, 255, 0.22);
   box-shadow: 0 2px 0 rgba(2, 4, 16, 0.5);
-  transition: all 0.15s ease;
+  transition: transform 70ms ease, border-color 0.15s ease, background 0.15s ease, box-shadow 70ms ease;
 }
 .ls-option:hover { border-color: rgba(196, 181, 253, 0.5); }
+.ls-option:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.98);
+  box-shadow: 0 0 0 rgba(2, 4, 16, 0.5);
+  filter: brightness(0.94);
+}
 .ls-option[data-active="true"] {
   background: linear-gradient(180deg, #8b5cf6, #6d28d9);
   border-color: #ddd6fe;

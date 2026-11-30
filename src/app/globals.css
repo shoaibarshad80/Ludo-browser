@@ -120,3 +120,26 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ============================================================
+   HCI press feedback (global)
+   - no gray tap flash, no 300ms tap delay on mobile
+   - every press gets an instant (<100ms) visual acknowledgment:
+     a subtle brightness dip on ALL buttons, stronger scale/dip
+     where .ls-press (or the ludo 3D button classes) opt in
+   ============================================================ */
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: filter 60ms linear;
+}
+button:not(:disabled):active,
+[role="button"]:active {
+  filter: brightness(0.93) saturate(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  button, [role="button"] {
+    transition: none;
+  }
+}
