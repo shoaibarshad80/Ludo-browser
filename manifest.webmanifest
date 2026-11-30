@@ -7,8 +7,8 @@
   "scope": "/Ludo-browser/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070a18",
-  "theme_color": "#070a18",
+  "background_color": "#071210",
+  "theme_color": "#071210",
   "categories": ["games", "entertainment"],
   "icons": [
     {
