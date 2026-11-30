@@ -118,17 +118,17 @@ function ModePicker({
   return (
     <div>
       <p className="ls-font mb-2 text-[10px] tracking-wide text-amber-200">{tr('gameType')}</p>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2.5">
         {(['classic', 'quick', 'master'] as GameMode[]).map((m) => (
           <button
             key={m}
             onClick={() => { onChange(m); sfx.click() }}
             data-active={value === m}
-            className="ls-option flex flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-white"
+            className="ls-option flex flex-col items-center gap-1.5 rounded-2xl px-1 py-3 text-white"
           >
-            <ModeIllustration kind={m} size={30} />
-            <span className="ls-font text-[12px] leading-none">{m.toUpperCase()}</span>
-            <span className="text-[9px] leading-tight text-fuchsia-100/65">{tr(MODE_DESC_KEY[m])}</span>
+            <ModeIllustration kind={m} size={34} />
+            <span className="ls-font text-[12.5px] leading-none">{m.toUpperCase()}</span>
+            <span className="min-h-[24px] px-0.5 text-center text-[9px] leading-tight text-fuchsia-100/65">{tr(MODE_DESC_KEY[m])}</span>
           </button>
         ))}
       </div>
@@ -150,7 +150,7 @@ function StakePicker({
   return (
     <div>
       <p className="ls-font mb-2 text-[10px] tracking-wide text-amber-200">{tr('entryStake')}</p>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-4 gap-2.5">
         {[...STAKES].map((s) => {
           const afford = coins >= s
           return (
@@ -159,9 +159,9 @@ function StakePicker({
               onClick={() => { if (afford) { onChange(s); sfx.click() } }}
               disabled={!afford}
               data-active={value === s}
-              className={`ls-option ls-font flex items-center justify-center gap-1 rounded-xl py-2.5 text-[12px] text-white ${!afford ? 'opacity-35' : ''}`}
+              className={`ls-option ls-font flex items-center justify-center gap-1.5 rounded-xl py-3 text-[12.5px] text-white ${!afford ? 'opacity-35' : ''}`}
             >
-              {afford ? <CoinIcon size={12} /> : <Lock size={11} />} {s.toLocaleString()}
+              {afford ? <CoinIcon size={13} /> : <Lock size={11} />} {s.toLocaleString()}
             </button>
           )
         })}
@@ -1211,10 +1211,10 @@ export default function MenuScreen() {
               transition={{ type: 'tween', duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
               className="pointer-events-none absolute inset-0 grid place-items-center p-4"
             >
-              <div className="ls-sheet pointer-events-auto max-h-[82vh] w-full max-w-[400px] overflow-y-auto rounded-3xl p-4 pb-6">
+              <div className="ls-sheet pointer-events-auto max-h-[84vh] w-full max-w-[400px] overflow-y-auto rounded-3xl p-5 pb-7">
 
                 {/* page-style header: back + title + description + art */}
-                <div className="mb-3 flex items-center gap-3">
+                <div className="mb-4 flex items-center gap-3">
                   <motion.button
                     whileTap={{ scale: 0.9 }}
                     onClick={() => { setSheet(null); sfx.click() }}
@@ -1229,9 +1229,9 @@ export default function MenuScreen() {
                   </motion.button>
                   <div className="min-w-0 flex-1">
                     <h3 className="ls-font truncate text-lg leading-tight text-white">{meta.title}</h3>
-                    <p className="truncate text-[10px] text-fuchsia-100/60">{meta.sub}</p>
+                    <p className="mt-0.5 truncate text-[10px] text-fuchsia-100/60">{meta.sub}</p>
                   </div>
-                  <div className="h-11 w-11 shrink-0">{meta.art}</div>
+                  <div className="h-12 w-12 shrink-0">{meta.art}</div>
                 </div>
 
                 {/* ---- TABLE SHEET (2 / 4 player) ---- */}
@@ -1333,31 +1333,31 @@ export default function MenuScreen() {
 
                     <ModePicker value={sheetMode} onChange={setSheetMode} tr={tr} />
 
-                    <p className="ls-font mb-2 mt-4 text-[10px] tracking-wide text-amber-200">{tr('players')}</p>
-                    <div className="grid grid-cols-2 gap-2">
+                    <p className="ls-font mb-2 mt-5 text-[10px] tracking-wide text-amber-200">{tr('players')}</p>
+                    <div className="grid grid-cols-2 gap-2.5">
                       {([2, 4] as Array<2 | 4>).map((n) => (
                         <button
                           key={n}
                           onClick={() => { setOfflineSeats(n); sfx.click() }}
                           data-active={offlineSeats === n}
-                          className="ls-option ls-font flex items-center justify-center gap-1.5 rounded-xl py-3 text-[12px] text-white"
+                          className="ls-option ls-font flex items-center justify-center gap-1.5 rounded-xl py-3.5 text-[12.5px] text-white"
                         >
-                          <Users size={13} /> {n} {tr('players')}
+                          <Users size={14} /> {n} {tr('players')}
                         </button>
                       ))}
                     </div>
 
-                    <div className="mt-4 grid grid-cols-1 gap-2">
+                    <div className="mt-5 grid grid-cols-1 gap-2.5">
                       <motion.button
                         whileTap={{ scale: 0.97 }}
                         onClick={() => startVsComputer(sheetMode, offlineSeats, 0)}
-                        className="ls-btn ls-btn-gold ls-font flex items-center justify-center gap-2 rounded-2xl py-3.5 text-base text-white"
+                        className="ls-btn ls-btn-gold ls-font flex items-center justify-center gap-2 rounded-2xl py-4 text-base text-white"
                       >
                         <Bot size={18} /> {tr('vsComputer')}
                       </motion.button>
                       <button
                         onClick={() => startPass(sheetMode, offlineSeats, 0)}
-                        className="ls-btn ls-btn-green ls-font flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-[12px] text-white"
+                        className="ls-btn ls-btn-green ls-font flex items-center justify-center gap-1.5 rounded-2xl py-3 text-[13px] text-white"
                       >
                         <Users size={14} /> {tr('passNPlay')}
                       </button>
