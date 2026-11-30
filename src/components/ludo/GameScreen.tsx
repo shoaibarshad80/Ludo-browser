@@ -17,7 +17,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, Plus, Trophy, Users, Volume2, VolumeX } from 'lucide-react'
+import { LogOut, Menu, Plus, Trophy, Users, Volume2, VolumeX } from 'lucide-react'
 import Board from '@/components/ludo/Board'
 import Avatar from '@/components/ludo/Avatar'
 import { DicePlate } from '@/components/ludo/Dice'
@@ -28,6 +28,7 @@ import { COLOR_HEX, SEAT_ROTATION } from '@/lib/ludo/board'
 import { FREE_REFILL } from '@/lib/ludo/constants'
 import { TURN_SECONDS } from '@/lib/ludo/constants'
 import type { Color, Player } from '@/lib/ludo/types'
+import { sfx, haptic } from '@/lib/ludo/sounds'
 
 /** 5000 -> "5K", 1200 -> "1.2K" (Ludo Star style coins text) */
 function fmtCoins(n: number): string {
@@ -249,6 +250,8 @@ export default function GameScreen() {
   const [now, setNow] = useState(Date.now())
   const lastChatCount = useRef(0)
   const [unread, setUnread] = useState(0)
+  // exit gate: the HUD menu (three-dot) button asks before leaving a live game
+  const [confirmLeave, setConfirmLeave] = useState(false)
 
   // clock tick for timer
   useEffect(() => {
@@ -378,7 +381,15 @@ export default function GameScreen() {
           <div className="flex items-center gap-1.5">
             <motion.button
               whileTap={{ scale: 0.9 }}
-              onClick={leaveGame}
+              onClick={() => {
+                sfx.click()
+                haptic(8)
+                if (!game || game.phase === 'gameover') {
+                  leaveGame() // match already decided — leave straight away
+                } else {
+                  setConfirmLeave(true) // live match — confirm first
+                }
+              }}
               className="ls-hud-btn grid h-9 w-10 place-items-center rounded-xl text-white"
               aria-label="Leave game"
             >
@@ -498,6 +509,57 @@ export default function GameScreen() {
       </div>
 
       <ChatPanel open={chatOpen} onClose={() => setChatOpen(false)} chat={chat} onSend={sendChat} youColor={session.youColor} />
+
+      {/* ── leave confirmation — tapping the menu button mid-match asks first ── */}
+      <AnimatePresence>
+        {confirmLeave && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            className="fixed inset-0 z-[60] grid place-items-center bg-black/60 px-6"
+            style={{ backdropFilter: 'blur(4px)' }}
+            onClick={() => { setConfirmLeave(false); sfx.click(); haptic(8) }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.82, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 8 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+              className="ls-panel ls-panel-gold w-full max-w-[300px] rounded-3xl p-5 text-center"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Leave game confirmation"
+            >
+              <div className="mx-auto mb-2.5 grid h-11 w-11 place-items-center rounded-full" style={{ background: 'rgba(229,69,60,0.16)', boxShadow: 'inset 0 0 0 1.5px rgba(246,120,110,0.4)' }}>
+                <LogOut size={19} className="text-rose-200" />
+              </div>
+              <h2 className="ls-font text-[17px] tracking-wide text-amber-100">LEAVE GAME?</h2>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-teal-50/70">
+                {session.online
+                  ? 'Leaving now forfeits the match and the stake.'
+                  : 'The match will be abandoned and your stake refunded.'}
+              </p>
+              <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <button
+                  className="ls-btn-gold ls-btn ls-font rounded-xl py-2.5 text-[12px] text-white"
+                  onClick={() => { setConfirmLeave(false); sfx.click(); haptic(8) }}
+                >
+                  STAY
+                </button>
+                <button
+                  className="ls-btn-red ls-btn ls-font rounded-xl py-2.5 text-[12px] text-white"
+                  onClick={() => { setConfirmLeave(false); sfx.click(); haptic(14); leaveGame() }}
+                >
+                  LEAVE
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {winData && <WinOverlay win={winData} isOnline={session.online} />}
