@@ -1127,32 +1127,70 @@ export default function MenuScreen() {
               </span>
             }
           >
-            <div className="ls-panel overflow-hidden rounded-2xl">
-              {(() => {
-                const rows = [...LEADERBOARD_SEED, { name: profile.name, avatar: profile.avatar, wins: profile.wins, trophies: Math.floor(profile.wins / 3), isYou: true }]
-                  .sort((a, b) => b.wins - a.wins)
-                return rows.map((r, i) => (
-                  <div key={r.name + i} className={`flex items-center gap-2.5 border-b border-white/5 px-3 py-2.5 last:border-0 ${'isYou' in r && r.isYou ? 'bg-amber-400/10' : ''}`}>
-                    <span
-                      className="ls-font grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs"
-                      style={{
-                        background: i === 0 ? 'linear-gradient(180deg,#ffe08a,#e09b1a)' : i === 1 ? 'linear-gradient(180deg,#e2e8f0,#94a3b8)' : i === 2 ? 'linear-gradient(180deg,#d97706,#92400e)' : 'rgba(255,255,255,0.08)',
-                        color: i < 3 ? '#3b2200' : '#f3e8ff',
-                      }}
-                    >
-                      {i + 1}
-                    </span>
-                    <AvatarRing avatar={r.avatar} size={32} />
-                    <span className={`ls-font min-w-0 flex-1 truncate text-xs ${'isYou' in r && r.isYou ? 'text-amber-200' : 'text-white'}`}>
-                      {r.name}{'isYou' in r && r.isYou ? ` ${tr('you')}` : ''}
-                    </span>
-                    <span className="text-[10px] text-fuchsia-100/60">{r.trophies} 🏆</span>
-                    <span className="ls-font w-12 text-right text-[11px] text-amber-100">{r.wins} {tr('winsShort')}</span>
+            {(() => {
+              const rows = [...LEADERBOARD_SEED, { name: profile.name, avatar: profile.avatar, wins: profile.wins, trophies: Math.floor(profile.wins / 3), isYou: true }]
+                .sort((a, b) => b.wins - a.wins)
+              const podium = rows.slice(0, 3)
+              const rest = rows.slice(3)
+              // podium display order: 2nd · 1st · 3rd (1st tallest, center)
+              const podiumOrder = [podium[1], podium[0], podium[2]]
+              const medal = ['linear-gradient(180deg,#ffe08a,#e09b1a)', 'linear-gradient(180deg,#e2e8f0,#94a3b8)', 'linear-gradient(180deg,#d97706,#92400e)']
+              const seatSize = [56, 44, 40] // by podium column (2nd, 1st, 3rd)
+              return (
+                <div className="space-y-3">
+                  {/* top-3 podium — 2nd / 1st / 3rd with medal avatars */}
+                  <div className="ls-panel grid grid-cols-3 items-end gap-2 rounded-2xl px-2 py-4">
+                    {podiumOrder.map((r, col) => {
+                      if (!r) return <div key={col} />
+                      const rank = col === 1 ? 0 : col === 0 ? 1 : 2
+                      const isYou = 'isYou' in r && r.isYou
+                      return (
+                        <div key={r.name + rank} className="flex flex-col items-center gap-1.5">
+                          <span
+                            className="ls-font grid h-6 w-6 place-items-center rounded-full text-[11px]"
+                            style={{ background: medal[rank], color: '#3b2200', boxShadow: '0 2px 5px rgba(0,0,0,0.4)' }}
+                          >
+                            {rank + 1}
+                          </span>
+                          <div className={isYou ? 'rounded-full' : ''} style={isYou ? { boxShadow: '0 0 0 2.5px rgba(246,196,83,0.85)' } : undefined}>
+                            <AvatarRing avatar={r.avatar} size={seatSize[col]} />
+                          </div>
+                          <p className={`ls-font max-w-full truncate text-[10px] ${isYou ? 'text-amber-200' : 'text-white'}`}>{r.name}</p>
+                          <span className="ls-font rounded-full bg-black/30 px-2 py-0.5 text-[9px] text-amber-100">{r.wins} {tr('winsShort')}</span>
+                        </div>
+                      )
+                    })}
                   </div>
-                ))
-              })()}
-            </div>
-            <p className="mt-2 text-[10px] leading-relaxed text-fuchsia-100/50">{tr('winsFromAll')}</p>
+
+                  {/* everyone else */}
+                  <div className="ls-panel overflow-hidden rounded-2xl">
+                    {rest.map((r, i) => {
+                      const isYou = 'isYou' in r && r.isYou
+                      return (
+                        <div key={r.name + i} className={`flex items-center gap-3 border-b border-white/5 px-3.5 py-3 last:border-0 ${isYou ? 'bg-amber-400/10' : ''}`}>
+                          <span
+                            className="ls-font grid h-7 w-7 shrink-0 place-items-center rounded-full text-xs"
+                            style={{
+                              background: 'rgba(255,255,255,0.08)',
+                              color: '#f3e8ff',
+                            }}
+                          >
+                            {i + 4}
+                          </span>
+                          <AvatarRing avatar={r.avatar} size={34} />
+                          <span className={`ls-font min-w-0 flex-1 truncate text-xs ${isYou ? 'text-amber-200' : 'text-white'}`}>
+                            {r.name}{isYou ? ` ${tr('you')}` : ''}
+                          </span>
+                          <span className="flex items-center gap-1 text-[10px] text-fuchsia-100/60"><Trophy size={11} className="text-amber-300" /> {r.trophies}</span>
+                          <span className="ls-font w-14 text-right text-[11px] text-amber-100">{r.wins} {tr('winsShort')}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+                  <p className="text-[10px] leading-relaxed text-fuchsia-100/50">{tr('winsFromAll')}</p>
+                </div>
+              )
+            })()}
           </LobbyPage>
         )}
       </AnimatePresence>
