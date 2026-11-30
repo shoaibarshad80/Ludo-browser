@@ -20,8 +20,8 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   ArrowLeft, Bot, Camera, Check, ChevronRight, Clock, Copy, Flag, Gift, Globe,
-  KeyRound, Loader2, Lock, Play, Send, Settings, ShoppingBag, Trash2, Trophy,
-  Users, Zap,
+  KeyRound, Loader2, Lock, Music, Play, Send, Settings, ShoppingBag, Trash2, Trophy,
+  Users, Volume2, VolumeX, Zap,
 } from 'lucide-react'
 import {
   IconStarGold, LudoBadge, ChestArt,
@@ -498,55 +498,56 @@ export default function MenuScreen() {
                     initial={{ opacity: 0, y: -8, scale: 0.96 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                    className="ls-sheet absolute right-0 top-10 z-50 w-56 rounded-2xl p-2"
+                    className="ls-sheet absolute right-0 top-11 z-50 w-60 rounded-2xl p-2.5"
                   >
-                    <p className="ls-font px-2 pb-1 pt-0.5 text-[10px] tracking-wide text-amber-200">{tr('language')}</p>
-                    <div className="grid grid-cols-3 gap-1 px-1">
+                    <p className="ls-font px-2 pb-1.5 pt-0.5 text-[10px] tracking-wide text-amber-200">{tr('language')}</p>
+                    <div className="grid grid-cols-3 gap-1.5 px-1">
                       {LANGS.map((l) => (
                         <button
                           key={l.id}
                           onClick={() => { updateProfile({ lang: l.id as Lang }); sfx.click() }}
-                          className="ls-option ls-font rounded-lg py-1.5 text-[11px] text-white"
+                          className="ls-option ls-font rounded-xl py-2 text-[11.5px] text-white"
                           data-active={lang === l.id}
                         >
                           {l.native}
                         </button>
                       ))}
                     </div>
-                    <div className="mx-2 my-1.5 border-t border-white/10" />
+                    <div className="mx-2 my-2 border-t border-white/10" />
                     <button
                       onClick={() => { toggleSound(); sfx.click() }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
-                      {tr('sound')}
+                      <span className="flex items-center gap-2.5">{soundOn ? <Volume2 size={15} className="text-amber-200" /> : <VolumeX size={15} className="text-fuchsia-100/50" />}{tr('sound')}</span>
                       <span className={`ls-switch ${soundOn ? 'ls-switch-on' : ''}`}>
                         <span className="ls-switch-dot" />
                       </span>
                     </button>
                     <button
                       onClick={() => { setSfxOn(!sfxOn); sfx.click() }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
-                      {tr('soundEffects')}
+                      <span className="flex items-center gap-2.5"><Zap size={15} className="text-amber-200" />{tr('soundEffects')}</span>
                       <span className={`ls-switch ${sfxOn ? 'ls-switch-on' : ''}`}>
                         <span className="ls-switch-dot" />
                       </span>
                     </button>
                     <button
                       onClick={() => { setMusicOn(!musicOn); sfx.click() }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
-                      {tr('music')}
+                      <span className="flex items-center gap-2.5"><Music size={15} className="text-amber-200" />{tr('music')}</span>
                       <span className={`ls-switch ${musicOn ? 'ls-switch-on' : ''}`}>
                         <span className="ls-switch-dot" />
                       </span>
                     </button>
-                    <div className="mx-2 my-1.5 border-t border-white/10" />
+                    <div className="mx-2 my-2 border-t border-white/10" />
                     <button
                       onClick={() => { setTab('profile'); setSettingsOpen(false); sfx.click() }}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm text-fuchsia-50 transition hover:bg-white/10"
+                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 text-[13.5px] text-fuchsia-50 transition hover:bg-white/10"
                     >
-                      {tr('editProfile')} <ChevronRight size={14} className="text-fuchsia-200" />
+                      <span className="flex items-center gap-2.5"><Camera size={15} className="text-amber-200" />{tr('editProfile')}</span>
+                      <ChevronRight size={15} className="text-fuchsia-200" />
                     </button>
                   </motion.div>
                 )}
