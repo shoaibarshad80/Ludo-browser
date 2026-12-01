@@ -121,9 +121,9 @@ export function AvatarRing({
         fontSize: fontSize ?? size * 0.5,
         background: c
           ? `radial-gradient(circle at 30% 30%, ${c.light}, ${c.main} 68%, ${c.dark})`
-          : 'radial-gradient(circle at 30% 30%, #312e81, #1e1b4b)',
-        border: `2.5px solid ${active ? '#fff' : c ? c.main : 'rgba(167,139,250,0.7)'}`,
-        boxShadow: active ? `0 0 16px ${c?.glow ?? 'rgba(167,139,250,0.6)'}` : '0 3px 8px rgba(2,4,16,0.5)',
+          : 'radial-gradient(circle at 30% 30%, #134e4a, #0b2f2b)',
+        border: `2.5px solid ${active ? '#fff' : c ? c.main : 'rgba(148,226,213,0.55)'}`,
+        boxShadow: active ? `0 0 16px ${c?.glow ?? 'rgba(45,212,191,0.5)'}` : '0 3px 8px rgba(2,4,16,0.5)',
       }}
       animate={active ? { scale: [1, 1.07, 1] } : undefined}
       transition={active ? { repeat: Infinity, duration: 1.4 } : undefined}
