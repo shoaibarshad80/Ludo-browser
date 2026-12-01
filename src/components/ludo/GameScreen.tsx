@@ -533,7 +533,7 @@ export default function GameScreen() {
               aria-modal="true"
               aria-label="Leave game confirmation"
             >
-              <div className="mx-auto mb-2.5 grid h-11 w-11 place-items-center rounded-full" style={{ background: 'rgba(229,69,60,0.16)', boxShadow: 'inset 0 0 0 1.5px rgba(246,120,110,0.4)' }}>
+              <div className="mx-auto mb-2.5 grid h-11 w-11 place-items-center rounded-full" style={{ background: 'rgba(180,50,41,0.2)', boxShadow: 'inset 0 0 0 1.5px rgba(247,162,152,0.4)' }}>
                 <LogOut size={19} className="text-rose-200" />
               </div>
               <h2 className="ls-font text-[17px] tracking-wide text-amber-100">LEAVE GAME?</h2>

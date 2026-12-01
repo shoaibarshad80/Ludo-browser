@@ -265,7 +265,7 @@ export function CrownArt({ size = 40, className, opacity = 1 }: IconProps & { op
       <circle cx="6.8" cy="15.4" r="2.8" fill="#ffe08a" stroke="#a56d08" strokeWidth="1.2" />
       <circle cx="24" cy="9.6" r="2.8" fill="#ffe08a" stroke="#a56d08" strokeWidth="1.2" />
       <circle cx="41.2" cy="15.4" r="2.8" fill="#ffe08a" stroke="#a56d08" strokeWidth="1.2" />
-      <circle cx="24" cy="25.4" r="2.6" fill="#e5453c" stroke="#fff" strokeWidth="1.1" />
+      <circle cx="24" cy="25.4" r="2.6" fill="#a8271f" stroke="#fff" strokeWidth="1.1" />
     </svg>
   )
 }
@@ -396,24 +396,24 @@ export function LudoBadge({ size = 120, className }: IconProps) {
           <stop offset="1" stopColor="#181c2c" />
         </linearGradient>
         <radialGradient id="lb-red" cx="0.32" cy="0.28" r="1">
-          <stop offset="0" stopColor="#ff7d6e" />
-          <stop offset="0.55" stopColor="#e5453c" />
-          <stop offset="1" stopColor="#a82820" />
+          <stop offset="0" stopColor="#e06a5c" />
+          <stop offset="0.55" stopColor="#a8271f" />
+          <stop offset="1" stopColor="#701711" />
         </radialGradient>
         <radialGradient id="lb-green" cx="0.32" cy="0.28" r="1">
-          <stop offset="0" stopColor="#8fd691" />
-          <stop offset="0.55" stopColor="#46a848" />
-          <stop offset="1" stopColor="#2f7c33" />
+          <stop offset="0" stopColor="#5fb56a" />
+          <stop offset="0.55" stopColor="#2b7437" />
+          <stop offset="1" stopColor="#174d22" />
         </radialGradient>
         <radialGradient id="lb-yellow" cx="0.32" cy="0.28" r="1">
-          <stop offset="0" stopColor="#ffe08a" />
-          <stop offset="0.55" stopColor="#f7c331" />
-          <stop offset="1" stopColor="#c48f16" />
+          <stop offset="0" stopColor="#f2c351" />
+          <stop offset="0.55" stopColor="#cf9710" />
+          <stop offset="1" stopColor="#8a6108" />
         </radialGradient>
         <radialGradient id="lb-blue" cx="0.32" cy="0.28" r="1">
-          <stop offset="0" stopColor="#8ec7f5" />
-          <stop offset="0.55" stopColor="#2a8ee0" />
-          <stop offset="1" stopColor="#1d5c9e" />
+          <stop offset="0" stopColor="#4f8fd6" />
+          <stop offset="0.55" stopColor="#1c5ca8" />
+          <stop offset="1" stopColor="#0e396c" />
         </radialGradient>
         <radialGradient id="lb-plate" cx="0.5" cy="0.4" r="0.8">
           <stop offset="0" stopColor="#fbf8f2" />
@@ -434,9 +434,9 @@ export function LudoBadge({ size = 120, className }: IconProps) {
           <stop offset="1" stopColor="#e2dccb" />
         </radialGradient>
         <radialGradient id="lb-star" cx="0.35" cy="0.3" r="1">
-          <stop offset="0" stopColor="#ff9d8e" />
-          <stop offset="0.5" stopColor="#e5453c" />
-          <stop offset="1" stopColor="#a82820" />
+          <stop offset="0" stopColor="#f7a298" />
+          <stop offset="0.5" stopColor="#a8271f" />
+          <stop offset="1" stopColor="#701711" />
         </radialGradient>
       </defs>
 

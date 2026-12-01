@@ -215,8 +215,10 @@ export function tokenScreenPos(
 }
 
 export const COLOR_HEX: Record<Color, { main: string; dark: string; light: string; glow: string }> = {
-  red: { main: '#e5453c', dark: '#a5231d', light: '#ff9d92', glow: 'rgba(229,69,60,0.6)' },
-  green: { main: '#46a848', dark: '#2b6e2f', light: '#a4dd9f', glow: 'rgba(70,168,72,0.6)' },
-  yellow: { main: '#f7c331', dark: '#b7850f', light: '#ffefad', glow: 'rgba(247,195,49,0.6)' },
-  blue: { main: '#2a8ee0', dark: '#155a9c', light: '#9ecdf7', glow: 'rgba(42,142,224,0.6)' },
+  // dark royal set — deep crimson / forest / amber gold / navy-royal so the
+  // board reads moody and premium; `light` stays bright for text + pawn rims
+  red: { main: '#a8271f', dark: '#701711', light: '#f7a298', glow: 'rgba(180,50,41,0.55)' },
+  green: { main: '#2b7437', dark: '#174d22', light: '#a5daa2', glow: 'rgba(56,142,68,0.55)' },
+  yellow: { main: '#cf9710', dark: '#8a6108', light: '#ffe18d', glow: 'rgba(215,160,24,0.55)' },
+  blue: { main: '#1c5ca8', dark: '#0e396c', light: '#a2c9f3', glow: 'rgba(48,114,205,0.55)' },
 }

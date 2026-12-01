@@ -85,9 +85,9 @@ const TEXT_PILL_POS: Record<Color, { c: number; r: number }> = {
   blue: { c: 4.5, r: 6.9 },
 }
 
-const CELL_BORDER = '#c9cdf2'
-const CELL_BG = 'linear-gradient(160deg, #ffffff 0%, #eef1ff 100%)'
-const SAFE_BG = 'linear-gradient(160deg, #f2f4ff 0%, #e3e8fb 100%)'
+const CELL_BORDER = '#b7bcd9'
+const CELL_BG = 'linear-gradient(160deg, #f3f4f9 0%, #dde0ec 100%)'
+const SAFE_BG = 'linear-gradient(160deg, #e9ebf5 0%, #d4d8ea 100%)'
 
 const BEVEL_LIGHT = 'inset 0 1.5px 0 rgba(255,255,255,0.9), inset 0 -2px 3px rgba(30,40,90,0.10)'
 
@@ -430,7 +430,7 @@ export default function Board({
       {/* board interior (sits inside the shadowed well) */}
       <div
         className="absolute inset-[3.4%] overflow-hidden rounded-[4%]"
-        style={{ background: '#f2f4ff', boxShadow: 'inset 0 6px 16px rgba(8,12,40,0.30), inset 0 -5px 12px rgba(8,12,40,0.22)' }}
+        style={{ background: '#e7e9f3', boxShadow: 'inset 0 6px 16px rgba(8,12,40,0.30), inset 0 -5px 12px rgba(8,12,40,0.22)' }}
       >
         {/* fine linen weave texture over the interior (under all pieces) */}
         <div

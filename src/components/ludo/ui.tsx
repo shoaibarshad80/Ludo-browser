@@ -212,10 +212,10 @@ export type ModeArt =
   | 'practice'
   | 'private'
 
-const R = '#e5453c'
-const G = '#46a848'
-const Y = '#f7c331'
-const B = '#2a8ee0'
+const R = '#a8271f'
+const G = '#2b7437'
+const Y = '#cf9710'
+const B = '#1c5ca8'
 
 export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: number }) {
   return (
