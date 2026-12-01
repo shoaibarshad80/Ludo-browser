@@ -39,7 +39,7 @@ export default function WaitingRoom() {
   if (!lobby) {
     return (
       <div className="grid h-full place-items-center">
-        <div className="ls-panel flex items-center gap-3 rounded-2xl px-6 py-4 text-sm text-indigo-100">
+        <div className="ls-panel flex items-center gap-3 rounded-2xl px-6 py-4 text-sm text-teal-100">
           <Loader2 size={16} className="animate-spin text-teal-300" />
           Leaving room...
         </div>
@@ -77,16 +77,16 @@ export default function WaitingRoom() {
         <div className="flex items-center justify-between">
           <button
             onClick={onlineLeave}
-            className="ls-btn ls-btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs text-indigo-100"
+            className="ls-btn ls-btn-ghost flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs text-teal-100"
             aria-label="Leave room"
           >
             <ArrowLeft size={14} /> Leave
           </button>
           <div className="flex items-center gap-2">
-            <span className="ls-chip flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-indigo-200">
+            <span className="ls-chip flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-teal-200">
               <Users size={12} /> {lobby.players.length}/{lobby.seats}
             </span>
-            <span className="ls-chip flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-indigo-200">
+            <span className="ls-chip flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-teal-200">
               {MODE_LABELS[lobby.mode]}
             </span>
             <span className="ls-chip flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] text-amber-200">
@@ -97,7 +97,7 @@ export default function WaitingRoom() {
 
         {/* room code + copy */}
         <div className="mt-4 flex flex-col items-center">
-          <p className="ls-font text-[11px] uppercase tracking-[0.3em] text-indigo-300/70">Room Code</p>
+          <p className="ls-font text-[11px] uppercase tracking-[0.3em] text-teal-300/70">Room Code</p>
           <motion.button
             whileTap={{ scale: 0.96 }}
             onClick={copyInvite}
@@ -113,12 +113,12 @@ export default function WaitingRoom() {
                 </motion.span>
               ) : (
                 <motion.span key="copy" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}>
-                  <Copy size={18} className="text-indigo-300" />
+                  <Copy size={18} className="text-teal-300" />
                 </motion.span>
               )}
             </AnimatePresence>
           </motion.button>
-          <p className="mt-1 text-[10px] text-indigo-300/60">Share this code with friends to invite them</p>
+          <p className="mt-1 text-[10px] text-teal-300/60">Share this code with friends to invite them</p>
         </div>
 
         {/* player slots around a table */}
@@ -218,7 +218,7 @@ export default function WaitingRoom() {
           ) : seatsFull ? (
             <p className="ls-font text-xs uppercase tracking-widest text-emerald-300">All players ready</p>
           ) : (
-            <div className="flex items-center justify-center gap-1.5 text-xs text-indigo-300/80">
+            <div className="flex items-center justify-center gap-1.5 text-xs text-teal-300/80">
               <motion.span animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.4, delay: 0 }}>●</motion.span>
               <motion.span animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.4, delay: 0.2 }}>●</motion.span>
               <motion.span animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.4, delay: 0.4 }}>●</motion.span>
@@ -226,7 +226,7 @@ export default function WaitingRoom() {
             </div>
           )}
           {myPlayer && !isHost && (
-            <p className="mt-1 text-[10px] text-indigo-300/60">You are seated at {myPlayer.color}. Waiting for the host to start.</p>
+            <p className="mt-1 text-[10px] text-teal-300/60">You are seated at {myPlayer.color}. Waiting for the host to start.</p>
           )}
         </div>
 
@@ -248,7 +248,7 @@ export default function WaitingRoom() {
               <Play size={16} /> START GAME
             </button>
           ) : (
-            <div className="ls-chip flex flex-[2] items-center justify-center gap-2 rounded-xl py-3 text-sm text-indigo-200/80">
+            <div className="ls-chip flex flex-[2] items-center justify-center gap-2 rounded-xl py-3 text-sm text-teal-200/80">
               <Loader2 size={14} className="animate-spin text-teal-300" /> Waiting for host...
             </div>
           )}
@@ -261,7 +261,7 @@ export default function WaitingRoom() {
         {/* share row */}
         <button
           onClick={copyInvite}
-          className="ls-btn ls-btn-ghost ls-font mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs text-indigo-100"
+          className="ls-btn ls-btn-ghost ls-font mt-3 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs text-teal-100"
         >
           <Send size={13} /> COPY INVITATION CODE
         </button>

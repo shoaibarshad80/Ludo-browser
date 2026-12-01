@@ -73,7 +73,7 @@ function CurrencyChip({
       <span className={`ls-font text-[12px] leading-none ${valueClass ?? 'text-amber-100'}`}>{value}</span>
       {onClick && (
         <span
-          className="grid h-4 w-4 place-items-center rounded-full text-[11px] font-black leading-none text-white"
+          className="grid h-[18px] w-[18px] place-items-center rounded-full text-[12px] font-black leading-none text-white"
           style={{ background: 'linear-gradient(180deg,#6cc257,#327c25)', boxShadow: '0 1px 3px rgba(0,0,0,0.4)' }}
         >
           +
@@ -171,38 +171,30 @@ function StakePicker({
 }
 
 // floating side-rail icon button (44px touch target) that flanks the play tiles
-type SideTone = 'gold' | 'rose' | 'green' | 'blue'
-
+// one unified premium style: dark jade glass + gold rim + white icon — the four
+// candy hues fought the dark lobby; badges keep the amber, presence keeps green
 function SideRailButton({
   label,
-  tone,
   onClick,
   badge,
   dot,
   children,
 }: {
   label: string
-  tone: SideTone
   onClick: () => void
   badge?: number
   dot?: string
   children: React.ReactNode
 }) {
-  const tones: Record<SideTone, { bg: string; edge: string }> = {
-    gold: { bg: 'linear-gradient(180deg,#ffe08a 0%,#f0a10c 58%,#df8f0b 100%)', edge: '#a05f08' },
-    rose: { bg: 'linear-gradient(180deg,#f27fae 0%,#d64778 55%,#b02a5c 100%)', edge: '#7c1740' },
-    green: { bg: 'linear-gradient(180deg,#5fd47c 0%,#2f9e57 55%,#1f7d41 100%)', edge: '#16632f' },
-    blue: { bg: 'linear-gradient(180deg,#5ec8f5 0%,#2b8fd6 55%,#1673c9 100%)', edge: '#0d4f8a' },
-  }
-  const tn = tones[tone]
   return (
     <motion.button
       whileTap={{ scale: 0.9 }}
       onClick={() => { onClick(); sfx.click(); haptic(8) }}
       className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full text-white"
       style={{
-        background: tn.bg,
-        boxShadow: `0 4px 0 ${tn.edge}, 0 8px 18px rgba(10,2,30,0.45), inset 0 2px 0 rgba(255,255,255,0.45)`,
+        background: 'linear-gradient(180deg, rgba(16,52,46,0.96), rgba(8,32,28,0.98))',
+        border: '1.5px solid rgba(246,196,83,0.55)',
+        boxShadow: '0 4px 0 rgba(4,18,16,0.9), 0 8px 18px rgba(4,16,14,0.55), inset 0 1px 0 rgba(255,236,190,0.28)',
       }}
       aria-label={label}
       title={label}
@@ -221,7 +213,7 @@ function SideRailButton({
       ) : null}
       {dot ? (
         <span
-          className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full ring-2 ring-[#2a0a3d]"
+          className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full ring-2 ring-[#071210]"
           style={{ background: dot }}
         />
       ) : null}
@@ -625,18 +617,18 @@ export default function MenuScreen() {
 
             {/* side icon rails — just after the header + profile avatar row */}
             <div className="absolute left-0 top-10 z-20 flex flex-col gap-2.5">
-              <SideRailButton label={tr('dailyReward')} tone="gold" badge={dailyClaimable ? 1 : 0} onClick={() => setTab('chest')}>
+              <SideRailButton label={tr('dailyReward')} badge={dailyClaimable ? 1 : 0} onClick={() => setTab('chest')}>
                 <Gift size={20} />
               </SideRailButton>
-              <SideRailButton label={tr('winStars')} tone="rose" onClick={() => setPage('ranks')}>
+              <SideRailButton label={tr('winStars')} onClick={() => setPage('ranks')}>
                 <Trophy size={20} />
               </SideRailButton>
             </div>
             <div className="absolute right-0 top-10 z-20 flex flex-col gap-2.5">
-              <SideRailButton label={tr('friends')} tone="green" dot={onlineFriends > 0 ? '#4ade80' : undefined} onClick={() => setTab('friends')}>
+              <SideRailButton label={tr('friends')} dot={onlineFriends > 0 ? '#4ade80' : undefined} onClick={() => setTab('friends')}>
                 <Users size={20} />
               </SideRailButton>
-              <SideRailButton label={tr('shop')} tone="blue" onClick={() => setTab('shop')}>
+              <SideRailButton label={tr('shop')} onClick={() => setTab('shop')}>
                 <ShoppingBag size={20} />
               </SideRailButton>
             </div>
@@ -709,7 +701,7 @@ export default function MenuScreen() {
                 <div className="grid h-full place-items-center pb-0.5"><Crown3D size={72} className="max-h-full max-w-full" /></div>
               </div>
               <div className="flex items-center justify-between gap-1 px-0.5 pb-0.5">
-                <span className="ls-font min-w-0 truncate text-left text-[11px] leading-none text-white" style={{ textShadow: '0 2px 0 rgba(40,10,90,0.7)' }}>{tr('privateShort')}</span>
+                <span className="ls-font min-w-0 truncate text-left text-[11px] leading-none text-white" style={{ textShadow: '0 2px 0 rgba(90,10,45,0.75)' }}>{tr('privateShort')}</span>
                 <PlayChip />
               </div>
             </button>
@@ -1374,7 +1366,7 @@ export default function MenuScreen() {
                       </motion.button>
                       <button
                         onClick={() => startPass(sheetMode, offlineSeats, 0)}
-                        className="ls-btn ls-btn-green ls-font flex items-center justify-center gap-1.5 rounded-2xl py-3 text-[13px] text-white"
+                        className="ls-btn ls-font flex items-center justify-center gap-1.5 rounded-2xl py-3 text-[13px] text-white"
                       >
                         <Users size={14} /> {tr('passNPlay')}
                       </button>
@@ -1382,7 +1374,7 @@ export default function MenuScreen() {
                   </div>
                 )}
 
-                {onlineError && (
+                {onlineError && sheet !== 'offline' && (
                   <p className="mt-2.5 rounded-lg border border-rose-400/30 bg-rose-950/50 px-3 py-1.5 text-[11px] text-rose-200">{onlineError}</p>
                 )}
               </div>

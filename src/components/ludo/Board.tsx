@@ -1061,7 +1061,7 @@ export default function Board({
                   animate={{ opacity: 1, scale: 1.15, y: -6 }}
                   exit={{ opacity: 0, scale: 0.5, y: -18 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 18 }}
-                  className="absolute z-40 flex items-center justify-center rounded-full bg-white shadow-lg ring-2 ring-indigo-200"
+                  className="absolute z-40 flex items-center justify-center rounded-full bg-white shadow-lg ring-2 ring-teal-200"
                   style={{ left: pct(base.c + 2.2), top: pct(base.r + 0.6), width: pct(1.7), height: pct(1.7), rotate: upright }}
                 >
                   <span style={{ fontSize: 'min(5vw, 26px)' }}>{e.emoji}</span>

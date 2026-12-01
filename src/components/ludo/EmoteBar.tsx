@@ -48,7 +48,7 @@ export function EmoteButton({ onEmote }: { onEmote: (emoji: string) => void }) {
                       sendQuick(q, onEmote)
                       setOpen(false)
                     }}
-                    className="ls-chip rounded-full px-2.5 py-1 text-[10px] text-indigo-100 transition hover:brightness-125"
+                    className="ls-chip rounded-full px-2.5 py-1 text-[10px] text-teal-50 transition hover:brightness-125"
                   >
                     {q}
                   </button>
@@ -122,13 +122,13 @@ export function ChatPanel({
           style={{ backdropFilter: 'blur(8px)' }}
         >
           <div className="flex items-center justify-between border-b border-white/10 px-3 py-2">
-            <span className="ls-font text-xs text-indigo-100">TABLE CHAT</span>
-            <button onClick={onClose} aria-label="Close chat" className="text-indigo-300/70 hover:text-white">
+            <span className="ls-font text-xs text-teal-100">TABLE CHAT</span>
+            <button onClick={onClose} aria-label="Close chat" className="text-teal-300/70 hover:text-white">
               <X size={15} />
             </button>
           </div>
           <div className="ls-scroll max-h-44 space-y-1.5 overflow-y-auto px-3 py-2">
-            {chat.length === 0 && <p className="py-6 text-center text-[11px] text-indigo-300/50">No messages yet. Say hi!</p>}
+            {chat.length === 0 && <p className="py-6 text-center text-[11px] text-teal-300/50">No messages yet. Say hi!</p>}
             {chat.map((m) => (
               <div key={m.id} className="flex items-start gap-1.5 text-[11px]">
                 <span
@@ -138,7 +138,7 @@ export function ChatPanel({
                 <span className="font-bold" style={{ color: COLOR_HEX[m.color]?.light ?? '#e2e8f0' }}>
                   {m.name}:
                 </span>
-                <span className="text-indigo-50/90">{m.text}</span>
+                <span className="text-teal-50/90">{m.text}</span>
               </div>
             ))}
           </div>
@@ -156,7 +156,7 @@ export function ChatPanel({
               onChange={(e) => setText(e.target.value)}
               placeholder="Type a message..."
               maxLength={120}
-              className="ls-glass-input min-w-0 flex-1 rounded-lg px-2.5 py-1.5 text-[11px] text-indigo-50 placeholder:text-indigo-300/40"
+              className="ls-glass-input min-w-0 flex-1 rounded-lg px-2.5 py-1.5 text-[11px] text-teal-50 placeholder:text-teal-300/40"
               aria-label="Chat message"
             />
             <button

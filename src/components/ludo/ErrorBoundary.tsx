@@ -28,7 +28,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.err) return this.props.children
     return (
-      <main className="ls-bg grid h-[100dvh] place-items-center overflow-hidden px-6 text-center text-indigo-50">
+      <main className="ls-bg grid h-[100dvh] place-items-center overflow-hidden px-6 text-center text-teal-50">
         <div className="flex flex-col items-center gap-3">
           <LudoLogo />
           <p className="ls-font text-sm text-teal-50/85">Something went wrong</p>

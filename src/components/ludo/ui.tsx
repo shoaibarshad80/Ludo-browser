@@ -148,7 +148,7 @@ export function AvatarRing({
 export function XPBar({ pct, className = '' }: { pct: number; className?: string }) {
   const clamped = Math.round(Math.min(100, Math.max(0, pct)))
   return (
-    <div className={`h-2 w-full overflow-hidden rounded-full bg-indigo-950/80 ring-1 ring-inset ring-white/10 ${className}`}>
+    <div className={`h-2 w-full overflow-hidden rounded-full bg-teal-950/80 ring-1 ring-inset ring-white/10 ${className}`}>
       <motion.div
         className="h-full rounded-full"
         style={{ background: 'linear-gradient(90deg, #34d399, #a3e635, #f6c453)' }}
@@ -278,8 +278,8 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
       {kind === 'duel' && (
         <g>
           <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
-          <circle cx="34" cy="42" r="15" fill={R} stroke="#ff9d92" strokeWidth="2.5" />
-          <circle cx="66" cy="58" r="15" fill={B} stroke="#9ecdf7" strokeWidth="2.5" />
+          <circle cx="34" cy="42" r="15" fill={R} stroke="#f7a298" strokeWidth="2.5" />
+          <circle cx="66" cy="58" r="15" fill={B} stroke="#a2c9f3" strokeWidth="2.5" />
           <path d="M46 22l2.5 5.8 6.3.8-4.6 4.3 1.2 6.2-5.4-3-5.4 3 1.2-6.2-4.6-4.3 6.3-.8z" fill="url(#mi-gold)" />
           <rect x="30" y="76" width="40" height="8" rx="4" fill="rgba(246,196,83,0.35)" />
         </g>
@@ -288,10 +288,10 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
       {kind === 'party' && (
         <g>
           <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
-          <circle cx="34" cy="32" r="12" fill={R} stroke="#ff9d92" strokeWidth="2.5" />
-          <circle cx="66" cy="32" r="12" fill={G} stroke="#a4dd9f" strokeWidth="2.5" />
-          <circle cx="34" cy="64" r="12" fill={B} stroke="#9ecdf7" strokeWidth="2.5" />
-          <circle cx="66" cy="64" r="12" fill={Y} stroke="#ffefad" strokeWidth="2.5" />
+          <circle cx="34" cy="32" r="12" fill={R} stroke="#f7a298" strokeWidth="2.5" />
+          <circle cx="66" cy="32" r="12" fill={G} stroke="#a5daa2" strokeWidth="2.5" />
+          <circle cx="34" cy="64" r="12" fill={B} stroke="#a2c9f3" strokeWidth="2.5" />
+          <circle cx="66" cy="64" r="12" fill={Y} stroke="#ffe18d" strokeWidth="2.5" />
           <circle cx="50" cy="48" r="10" fill="url(#mi-gold)" />
           <path d="M50 43.5l1.6 3.3 3.6.5-2.6 2.5.6 3.5-3.2-1.7-3.2 1.7.6-3.5-2.6-2.5 3.6-.5z" fill="#8a5a08" />
         </g>
@@ -300,11 +300,11 @@ export function ModeIllustration({ kind, size = 96 }: { kind: ModeArt; size?: nu
       {kind === 'team' && (
         <g>
           <rect x="8" y="8" width="84" height="84" rx="14" fill="url(#mi-bg)" stroke="rgba(148,226,213,0.3)" strokeWidth="2" />
-          <circle cx="30" cy="30" r="11" fill={R} stroke="#ff9d92" strokeWidth="2.5" />
-          <circle cx="48" cy="30" r="11" fill={Y} stroke="#ffefad" strokeWidth="2.5" />
-          <circle cx="52" cy="66" r="11" fill={G} stroke="#a4dd9f" strokeWidth="2.5" />
-          <circle cx="70" cy="66" r="11" fill={B} stroke="#9ecdf7" strokeWidth="2.5" />
-          <path d="M30 44v8M48 44v8M52 52v8M70 52v8" stroke="rgba(196,181,253,0.8)" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="30" cy="30" r="11" fill={R} stroke="#f7a298" strokeWidth="2.5" />
+          <circle cx="48" cy="30" r="11" fill={Y} stroke="#ffe18d" strokeWidth="2.5" />
+          <circle cx="52" cy="66" r="11" fill={G} stroke="#a5daa2" strokeWidth="2.5" />
+          <circle cx="70" cy="66" r="11" fill={B} stroke="#a2c9f3" strokeWidth="2.5" />
+          <path d="M30 44v8M48 44v8M52 52v8M70 52v8" stroke="rgba(148,226,213,0.8)" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M38 52h16M38 52l4-4M38 52l4 4" stroke="url(#mi-gold)" strokeWidth="3" fill="none" strokeLinecap="round" />
         </g>
       )}

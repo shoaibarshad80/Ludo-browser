@@ -153,11 +153,12 @@ export function DicePlate({
   const twoDice = !dimmed && values.length > 1
 
   if (dimmed) {
-    // quiet plate: same white ceramic die in its colored frame, just dimmed
+    // quiet plate: same white ceramic die in its colored frame, readable but muted
+    // (was opacity 0.55 — looked like a dead gray blob on the dark table)
     return (
       <div
         className="relative shrink-0"
-        style={{ width: size, height: size, opacity: 0.55 }}
+        style={{ width: size, height: size, opacity: 0.78, filter: 'saturate(0.7) brightness(0.92)' }}
         aria-hidden
       >
         <div

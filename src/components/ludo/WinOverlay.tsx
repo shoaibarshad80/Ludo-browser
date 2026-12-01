@@ -90,7 +90,7 @@ export default function WinOverlay({ win, isOnline }: { win: WinData; isOnline: 
         <h2 className="ls-font text-4xl leading-none" style={{ color: win.youWon ? '#ffd75e' : '#f4f6ff', textShadow: '0 3px 0 rgba(10,6,40,0.8), 0 6px 14px rgba(2,4,16,0.6)' }}>
           {win.youWon ? 'WINNER!' : `${win.winnerName.toUpperCase()} WINS!`}
         </h2>
-        <p className="ls-name-shadow mt-1.5 text-sm text-indigo-200/80">
+        <p className="ls-name-shadow mt-1.5 text-sm text-teal-200/80">
           {win.winnerName} finished all tokens first
         </p>
 
@@ -102,7 +102,7 @@ export default function WinOverlay({ win, isOnline }: { win: WinData; isOnline: 
           <div className="ls-font text-4xl leading-tight text-amber-300" style={{ textShadow: '0 2px 0 rgba(60,26,4,0.6)' }}>
             +{win.pot.toLocaleString()}
           </div>
-          <span className="text-[11px] text-indigo-200/60">
+          <span className="text-[11px] text-teal-200/60">
             {win.youWon ? 'coins added to your wallet' : `${win.winnerName} takes the pot`}
           </span>
         </div>

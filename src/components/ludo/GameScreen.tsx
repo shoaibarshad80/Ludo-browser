@@ -252,6 +252,9 @@ export default function GameScreen() {
   const [unread, setUnread] = useState(0)
   // exit gate: the HUD menu (three-dot) button asks before leaving a live game
   const [confirmLeave, setConfirmLeave] = useState(false)
+  // HUD trophy opens a small "table info" card (mode · stake · prize pot · wins)
+  // — it used to be a dead decorative slot, which read as a broken button
+  const [showInfo, setShowInfo] = useState(false)
 
   // clock tick for timer
   useEffect(() => {
@@ -376,8 +379,8 @@ export default function GameScreen() {
     <div className="ls-palace relative h-full overflow-hidden">
       <div className="ls-vignette" />
       <div className="ls-safe-bottom relative z-10 mx-auto flex h-full w-full max-w-[430px] flex-col px-0.5 pb-1.5 pt-1.5">
-        {/* ── top HUD: menu · friends · trophy · sound — coins pill ── */}
-        <div className="flex w-full items-center justify-between gap-2">
+        {/* ── top HUD: menu · friends · trophy(table info) · sound — coins pill ── */}
+        <div className="relative flex w-full items-center justify-between gap-2">
           <div className="flex items-center gap-1.5">
             <motion.button
               whileTap={{ scale: 0.9 }}
@@ -390,18 +393,18 @@ export default function GameScreen() {
                   setConfirmLeave(true) // live match — confirm first
                 }
               }}
-              className="ls-hud-btn grid h-9 w-10 place-items-center rounded-xl text-white"
+              className="ls-hud-btn grid h-10 w-11 place-items-center rounded-xl text-white"
               aria-label="Leave game"
             >
-              <Menu size={17} strokeWidth={2.6} />
+              <Menu size={18} strokeWidth={2.6} />
             </motion.button>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={() => setChatOpen(!chatOpen)}
-              className="ls-hud-btn relative grid h-9 w-9 place-items-center rounded-xl text-white"
+              className="ls-hud-btn relative grid h-10 w-10 place-items-center rounded-xl text-white"
               aria-label="Friends and chat"
             >
-              <Users size={16} strokeWidth={2.4} />
+              <Users size={17} strokeWidth={2.4} />
               {unread > 0 && (
                 <span
                   className="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full px-0.5 text-[9px] font-bold text-white"
@@ -411,16 +414,23 @@ export default function GameScreen() {
                 </span>
               )}
             </motion.button>
-            <span className="ls-hud-btn pointer-events-none grid h-9 w-9 place-items-center rounded-xl" aria-hidden>
-              <Trophy size={16} className="text-amber-300" style={{ filter: 'drop-shadow(0 1px 1px rgba(80,40,0,0.6))' }} />
-            </span>
+            <motion.button
+              whileTap={{ scale: 0.9 }}
+              onClick={() => { setShowInfo((o) => !o); sfx.click(); haptic(8) }}
+              className="ls-hud-btn grid h-10 w-10 place-items-center rounded-xl"
+              aria-label="Table info"
+              aria-expanded={showInfo}
+              title="Table info"
+            >
+              <Trophy size={17} className="text-amber-300" style={{ filter: 'drop-shadow(0 1px 1px rgba(80,40,0,0.6))' }} />
+            </motion.button>
             <motion.button
               whileTap={{ scale: 0.9 }}
               onClick={toggleSound}
-              className="ls-hud-btn grid h-9 w-9 place-items-center rounded-xl text-white"
+              className="ls-hud-btn grid h-10 w-10 place-items-center rounded-xl text-white"
               aria-label={soundOn ? 'Mute sound' : 'Unmute sound'}
             >
-              {soundOn ? <Volume2 size={16} strokeWidth={2.4} /> : <VolumeX size={16} strokeWidth={2.4} />}
+              {soundOn ? <Volume2 size={17} strokeWidth={2.4} /> : <VolumeX size={17} strokeWidth={2.4} />}
             </motion.button>
           </div>
           {/* coins pill */}
@@ -437,13 +447,48 @@ export default function GameScreen() {
             <motion.button
               whileTap={{ scale: 0.85 }}
               onClick={() => addCoins(FREE_REFILL)}
-              className="grid h-5 w-5 place-items-center rounded-full"
+              className="grid h-7 w-7 place-items-center rounded-full"
               style={{ background: 'linear-gradient(180deg,#4ade80,#16a34a)', border: '1.5px solid #bbf7d0', boxShadow: '0 2px 0 #14532d' }}
               aria-label="Collect free coins"
             >
-              <Plus size={12} strokeWidth={3.5} className="text-white" />
+              <Plus size={14} strokeWidth={3.5} className="text-white" />
             </motion.button>
           </div>
+
+          {/* table-info popover — makes the trophy button real: stake, pot, wins */}
+          <AnimatePresence>
+            {showInfo && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+                className="ls-panel ls-panel-gold absolute left-0 top-12 z-50 w-56 rounded-2xl p-3"
+                role="dialog"
+                aria-label="Table info"
+              >
+                <p className="ls-font text-[10px] tracking-wide text-amber-200">TABLE INFO</p>
+                <div className="mt-2 space-y-1.5 text-[12px]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-teal-50/60">Mode</span>
+                    <span className="ls-font text-white">{session.mode.toUpperCase()}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-teal-50/60">Entry</span>
+                    <span className="ls-font text-amber-100">{session.stake > 0 ? fmtCoins(session.stake) : 'FREE'}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-teal-50/60">Prize pot</span>
+                    <span className="ls-font text-amber-100">{session.pot > 0 ? fmtCoins(session.pot) : 'FREE PLAY'}</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-teal-50/60">Your wins</span>
+                    <span className="ls-font text-white">{profile.wins}</span>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* (floating toasts removed — the board, dice and sounds carry the action) */}

@@ -48,7 +48,7 @@ export default function LudoApp() {
   const Active = VIEWS[view] ?? MenuScreen
 
   return (
-    <main className="ls-bg h-[100dvh] overflow-hidden text-indigo-50">
+    <main className="ls-bg h-[100dvh] overflow-hidden text-teal-50">
       {/* high-quality velvet table photo — sits UNDER every screen; the
           dark gradient keeps the board and text readable on top of it.
           Static (never re-renders), so it costs nothing at runtime. */}
