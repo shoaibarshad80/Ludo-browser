@@ -5,7 +5,7 @@ URL="https://shoaibarshad80.github.io/Ludo-browser/"
 OUT=/home/z/my-project/download/screenshots
 mkdir -p "$OUT"
 
-for vp in "390,844,nov30_mobile" "360,640,nov30_small" "1440,900,nov30_desktop"; do
+for vp in "390,844,dec9_mobile" "360,640,dec9_small" "1440,900,dec9_desktop"; do
   W=${vp%,*,*}; H=$(echo $vp | cut -d, -f2); NAME=$(echo $vp | cut -d, -f3)
   agent-browser close >/dev/null 2>&1 || true
   agent-browser set viewport "$W" "$H" >/dev/null
